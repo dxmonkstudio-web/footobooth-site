@@ -124,7 +124,31 @@ footer a{margin:0 8px}
 @keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.strip{animation:none;transform:none}.confetti{display:none}.reveal{opacity:1;transform:none}}
+/* cursor glow */
+#glow{position:fixed;top:0;left:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;z-index:9;background:radial-gradient(circle,rgba(255,138,0,.22),rgba(255,79,123,.12) 40%,transparent 70%);transition:opacity .3s;mix-blend-mode:multiply;will-change:transform}
+/* floating hero sparkles */
+.floaty{position:absolute;pointer-events:none;opacity:.5;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+/* marquee band */
+.band{background:var(--grad);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0}
+.band .track{display:inline-flex;gap:40px;animation:marq 22s linear infinite;font:800 17px Man;letter-spacing:.02em}
+.band span{display:inline-flex;align-items:center;gap:10px}
+.band .track:hover{animation-play-state:paused}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* count-up pop */
+.stat.pop{animation:popIn .5s cubic-bezier(.2,1.4,.5,1)}
+@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+/* early-access popup */
+#pop{position:fixed;right:18px;bottom:18px;max-width:330px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -20px rgba(120,50,10,.5);padding:20px 20px 18px;z-index:40;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,1.1,.4,1)}
+#pop.on{transform:none}
+#pop h4{font:700 22px Corm;margin:0 0 4px}
+#pop p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+#pop .px{position:absolute;top:10px;right:14px;cursor:pointer;color:var(--muted);font-size:20px;background:none;border:0}
+#pop .btn{padding:11px 18px;font-size:14px}
+#pop .em{font-size:30px;position:absolute;top:-18px;left:18px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2));animation:drift 6s ease-in-out infinite}
+@media (hover:none){#glow{display:none}}
+@media (max-width:560px){#pop{right:10px;left:10px;bottom:10px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.strip,.floaty,.band .track,#pop .em{animation:none}.strip{transform:none}.confetti{display:none}.reveal{opacity:1;transform:none}}
 @media (max-width:900px){
  .hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero .ctas,.chips{justify-content:center}
 .stats{grid-template-columns:repeat(2,1fr);margin-top:0}
@@ -135,11 +159,23 @@ footer a{margin:0 8px}
 </style>
 </head>
 <body>
+<div id="glow" aria-hidden="true"></div>
+<div id="pop" role="dialog" aria-label="Early access">
+ <span class="em">🎉</span>
+ <button class="px" id="popX" aria-label="Close">×</button>
+ <h4>Be first in line</h4>
+ <p>Join early access and get Footo Booth for your next event.</p>
+ <a class="btn main" href="mailto:footobooth@gmail.com?subject=I%20want%20early%20access%20to%20Footo%20Booth">Get early access →</a>
+</div>
 <nav class="top"><div class="wrap"><a href="#"><img src="img/logo.png" alt="Footo Booth"></a>
 <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#printers">Printers</a><a href="#faq">FAQ</a><a class="btn main" href="mailto:footobooth@gmail.com?subject=Footo%20Booth%20enquiry">Contact us</a></div></div></nav>
 
 <header class="hero">
  <div class="confetti" aria-hidden="true" id="conf"></div>
+ <div class="floaty" style="top:12%;left:6%;font-size:34px">📸</div>
+ <div class="floaty" style="top:20%;right:10%;font-size:28px;animation-delay:-3s">✨</div>
+ <div class="floaty" style="bottom:16%;left:12%;font-size:30px;animation-delay:-5s">🎈</div>
+ <div class="floaty" style="bottom:24%;right:7%;font-size:26px;animation-delay:-1.5s">🎊</div>
  <div class="wrap">
   <div>
    <h1>Your own<br><em>photo booth</em><br>in a phone.</h1>
@@ -170,6 +206,11 @@ footer a{margin:0 8px}
  <div class="stat"><b>25+</b><span>paper sizes</span></div>
  <div class="stat"><b>3</b><span>ways to connect a printer</span></div>
  <div class="stat"><b>~1 min</b><span>from pose to print</span></div>
+</div></div>
+
+<div class="band" aria-hidden="true"><div class="track">
+ <span>📸 Weddings</span><span>🎂 Birthdays</span><span>🎓 College fests</span><span>🏢 Corporate</span><span>🪔 Festivals</span><span>🛍️ Malls</span><span>🎪 Exhibitions</span>
+ <span>📸 Weddings</span><span>🎂 Birthdays</span><span>🎓 College fests</span><span>🏢 Corporate</span><span>🪔 Festivals</span><span>🛍️ Malls</span><span>🎪 Exhibitions</span>
 </div></div>
 
 <section id="how"><div class="wrap">
@@ -258,6 +299,16 @@ footer a{margin:0 8px}
  for(var i=0;i<26;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%5];e.style.animationDuration=(7+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*12)+'s';c.appendChild(e)}
  c.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none';
  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+ // cursor glow (desktop)
+ var g=document.getElementById('glow');
+ if(g&&matchMedia('(hover:hover)').matches){var gx=innerWidth/2,gy=innerHeight/2,cx=gx,cy=gy;addEventListener('pointermove',function(e){gx=e.clientX;gy=e.clientY});(function loop(){cx+=(gx-cx)*.14;cy+=(gy-cy)*.14;g.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})()}else if(g){g.style.display='none'}
+ // count-up stats
+ var sv=document.querySelector('.stats');
+ if(sv&&'IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll('.stat').forEach(function(st,i){st.style.animationDelay=(i*.1)+'s';st.classList.add('pop');var b=st.querySelector('b'),txt=b.textContent,m=txt.match(/^(\D*)(\d+)(.*)$/);if(m){var end=+m[2],t0=0;var iv=setInterval(function(){t0+=Math.ceil(end/24);if(t0>=end){t0=end;clearInterval(iv)}b.textContent=m[1]+t0+m[3]},28)}});so.unobserve(x.target)}})},{threshold:.4});so.observe(sv)}
+ // early-access popup (once per session)
+ var pop=document.getElementById('pop');
+ if(pop&&!sessionStorage.getItem('fbpop')){setTimeout(function(){pop.classList.add('on')},6500)}
+ document.getElementById('popX').onclick=function(){pop.classList.remove('on');try{sessionStorage.setItem('fbpop','1')}catch(e){}};
 })();
 </script>
 </body>
