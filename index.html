@@ -124,6 +124,22 @@ footer a{margin:0 8px}
 @keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
+/* enquiry form */
+.enq{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;max-width:720px;margin:40px auto 0;box-shadow:0 24px 60px -40px rgba(120,60,20,.5)}
+.enq .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.enq label{display:block;font:800 13px Man;margin:0 0 6px;color:var(--ink)}
+.enq input,.enq select,.enq textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px Man;color:var(--ink);background:var(--cream);outline:none}
+.enq input:focus,.enq select:focus,.enq textarea:focus{border-color:var(--o2)}
+.enq textarea{min-height:84px;resize:vertical}
+.enq .f{margin-bottom:14px}
+.enq .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.enq .btn{border:0;cursor:pointer;flex:1 1 220px;justify-content:center}
+.btn.wa{background:#25d366;color:#fff;box-shadow:0 14px 30px -14px rgba(37,211,102,.9)}
+.enq .err{color:#c0392b;font-size:14px;min-height:20px;margin-top:8px}
+.enq .note{font-size:13px;color:var(--muted);margin-top:10px}
+#waf{position:fixed;left:18px;bottom:18px;z-index:39;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.9);text-decoration:none;animation:drift 5s ease-in-out infinite}
+#waf svg{width:32px;height:32px;fill:#fff}
+@media (max-width:560px){.enq{padding:20px}.enq .g2{grid-template-columns:1fr}}
 /* cursor glow */
 #glow{position:fixed;top:0;left:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;z-index:9;background:radial-gradient(circle,rgba(255,138,0,.22),rgba(255,79,123,.12) 40%,transparent 70%);transition:opacity .3s;mix-blend-mode:multiply;will-change:transform}
 /* floating hero sparkles */
@@ -147,7 +163,7 @@ footer a{margin:0 8px}
 #pop .btn{padding:11px 18px;font-size:14px}
 #pop .em{font-size:30px;position:absolute;top:-18px;left:18px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2));animation:drift 6s ease-in-out infinite}
 @media (hover:none){#glow{display:none}}
-@media (max-width:560px){#pop{right:10px;left:10px;bottom:10px;max-width:none}}
+@media (max-width:560px){#pop{right:10px;left:10px;bottom:86px;max-width:none}}
 @media (prefers-reduced-motion:reduce){.strip,.floaty,.band .track,#pop .em{animation:none}.strip{transform:none}.confetti{display:none}.reveal{opacity:1;transform:none}}
 @media (max-width:900px){
  .hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero .ctas,.chips{justify-content:center}
@@ -160,15 +176,17 @@ footer a{margin:0 8px}
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
+<a id="waf" href="https://wa.me/918438259287?text=Hi%20Footo%20Booth%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.3-3.8-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 .9 4.1.8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
 <div id="pop" role="dialog" aria-label="Early access">
  <span class="em">🎉</span>
  <button class="px" id="popX" aria-label="Close">×</button>
  <h4>Be first in line</h4>
  <p>Join early access and get Footo Booth for your next event.</p>
- <a class="btn main" href="mailto:footobooth@gmail.com?subject=I%20want%20early%20access%20to%20Footo%20Booth">Get early access →</a>
+ <a class="btn main" href="#enquiry" id="popGo">Send an enquiry →</a>
 </div>
 <nav class="top"><div class="wrap"><a href="#"><img src="img/logo.png" alt="Footo Booth"></a>
-<div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#printers">Printers</a><a href="#faq">FAQ</a><a class="btn main" href="mailto:footobooth@gmail.com?subject=Footo%20Booth%20enquiry">Contact us</a></div></div></nav>
+<div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#printers">Printers</a><a href="#faq">FAQ</a><a href="#enquiry">Enquiry</a><a class="btn main" href="mailto:footobooth@gmail.com?subject=Footo%20Booth%20enquiry">Contact us</a></div></div></nav>
 
 <header class="hero">
  <div class="confetti" aria-hidden="true" id="conf"></div>
@@ -277,6 +295,25 @@ footer a{margin:0 8px}
  </div>
 </div></section>
 
+<section id="enquiry" style="padding-top:20px"><div class="wrap">
+ <div class="kick">Enquiry</div><h2>Tell us about your event</h2>
+ <p class="lead">Fill this in and send it. We will get back to you on WhatsApp or email.</p>
+ <form class="enq reveal" id="enq" novalidate>
+  <div class="g2">
+   <div class="f"><label for="eName">Your name *</label><input id="eName" autocomplete="name" maxlength="60" placeholder="Your name"></div>
+   <div class="f"><label for="ePhone">Mobile number *</label><input id="ePhone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="10-digit mobile number"></div>
+   <div class="f"><label for="eUse">What will you use it for? *</label><select id="eUse"><option value="">Choose one</option><option>Wedding / reception</option><option>Birthday party</option><option>College fest</option><option>Corporate event</option><option>Shop / mall booth</option><option>Booth rental business</option><option>Other</option></select></div>
+   <div class="f"><label for="eCity">City</label><input id="eCity" maxlength="40" placeholder="e.g. Chennai"></div>
+   <div class="f"><label for="ePrn">Do you have a printer?</label><select id="ePrn"><option value="">Choose one</option><option>Thermal receipt printer</option><option>Colour photo printer</option><option>Both</option><option>Not yet</option></select></div>
+   <div class="f"><label for="eDate">Event date (if any)</label><input id="eDate" type="date"></div>
+  </div>
+  <div class="f"><label for="eMsg">Message</label><textarea id="eMsg" maxlength="400" placeholder="Anything else we should know"></textarea></div>
+  <div class="acts"><button type="button" class="btn wa" id="eWa">Send on WhatsApp</button><button type="button" class="btn main" id="eMail">Send by email</button></div>
+  <div class="err" id="eErr" role="alert"></div>
+  <div class="note">Your details are sent only to the Footo Booth team through your own WhatsApp or email app. This page does not store them.</div>
+ </form>
+</div></section>
+
 <section style="padding-top:20px"><div class="wrap"><div class="cta reveal">
  <h2 style="color:#fff">Ready to start your booth?</h2>
  <p>Join early access and be the first to try Footo Booth at your next event.</p>
@@ -305,9 +342,26 @@ footer a{margin:0 8px}
  // count-up stats
  var sv=document.querySelector('.stats');
  if(sv&&'IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll('.stat').forEach(function(st,i){st.style.animationDelay=(i*.1)+'s';st.classList.add('pop');var b=st.querySelector('b'),txt=b.textContent,m=txt.match(/^(\D*)(\d+)(.*)$/);if(m){var end=+m[2],t0=0;var iv=setInterval(function(){t0+=Math.ceil(end/24);if(t0>=end){t0=end;clearInterval(iv)}b.textContent=m[1]+t0+m[3]},28)}});so.unobserve(x.target)}})},{threshold:.4});so.observe(sv)}
+ // enquiry form -> WhatsApp or email (nothing stored here)
+ (function(){var $=function(i){return document.getElementById(i)},er=$('eErr');
+  function build(){var n=$('eName').value.trim(),ph=$('ePhone').value.replace(/[^0-9]/g,''),u=$('eUse').value;
+   if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);
+   if(n.length<2){er.textContent='Please enter your name.';$('eName').focus();return null}
+   if(!/^[6-9][0-9]{9}$/.test(ph)){er.textContent='Please enter a valid 10-digit mobile number.';$('ePhone').focus();return null}
+   if(!u){er.textContent='Please choose what you will use it for.';$('eUse').focus();return null}
+   er.textContent='';var L=['Footo Booth enquiry','Name: '+n,'Mobile: '+ph,'Use: '+u];
+   if($('eCity').value.trim())L.push('City: '+$('eCity').value.trim());
+   if($('ePrn').value)L.push('Printer: '+$('ePrn').value);
+   if($('eDate').value)L.push('Event date: '+$('eDate').value);
+   if($('eMsg').value.trim())L.push('Message: '+$('eMsg').value.trim());
+   return L.join('\n')}
+  $('eWa').onclick=function(){var t=build();if(t)window.open('https://wa.me/918438259287?text='+encodeURIComponent(t),'_blank','noopener')};
+  $('eMail').onclick=function(){var t=build();if(t)location.href='mailto:footobooth@gmail.com?subject='+encodeURIComponent('Footo Booth enquiry')+'&body='+encodeURIComponent(t)};
+ })();
  // early-access popup (once per session)
  var pop=document.getElementById('pop');
  if(pop&&!sessionStorage.getItem('fbpop')){setTimeout(function(){pop.classList.add('on')},6500)}
+ document.getElementById('popGo').onclick=function(){pop.classList.remove('on');try{sessionStorage.setItem('fbpop','1')}catch(e){}};
  document.getElementById('popX').onclick=function(){pop.classList.remove('on');try{sessionStorage.setItem('fbpop','1')}catch(e){}};
 })();
 </script>
