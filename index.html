@@ -253,7 +253,7 @@ footer a{margin:0 8px}
    <h1>Your own<br><em>photo booth</em><br>in a phone.</h1>
    <p>Footo Booth turns an Android phone or tablet into a full event photo booth. Guests pose, add frames and stickers, and walk away with an instant printed photo strip.</p>
    <div class="ctas"><a class="btn main" href="mailto:footobooth@gmail.com?subject=I%20want%20early%20access%20to%20Footo%20Booth">Get early access →</a><a class="btn ghost" href="#how">See how it works</a></div>
-   <div class="soon">📱 Coming soon on Google Play · Android 7 and above</div>
+   <a class="soon" id="playBtn" data-play="https://play.google.com/store/apps/details?id=com.footobooth.app" href="#enquiry" style="display:inline-block;text-decoration:none;color:inherit">📱 Coming soon on Google Play · Android 7 and above</a>
    <div class="chips"><span>💍 Weddings</span><span>🎂 Birthdays</span><span>🎓 College fests</span><span>🏬 Shops &amp; malls</span></div>
   </div>
   <div>
@@ -554,6 +554,8 @@ footer a{margin:0 8px}
    er.textContent='';var p=dt.split('-'),L=['Footo Booth booking request','Name: '+n,'Mobile: '+ph,'Event date: '+p[2]+'-'+p[1]+'-'+p[0],'City: '+c,'Event: '+ty];
    if($('bGuests').value)L.push('Guests: '+$('bGuests').value);if($('bHours').value)L.push('Hours: '+$('bHours').value);if($('bPrint').value)L.push('Print: '+$('bPrint').value);
    window.open('https://wa.me/918438259287?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')}})();
+ // Google Play link: kept here ready. Set PLAY_LIVE to true on the day the app is published.
+ (function(){var PLAY_LIVE=false,a=document.getElementById('playBtn');if(!a||!PLAY_LIVE)return;a.href=a.getAttribute('data-play');a.target='_blank';a.rel='noopener';a.textContent='▶ Get it on Google Play · Android 7 and above';a.style.fontWeight='800'})();
  // early-access popup (once per session)
  var pop=document.getElementById('pop');
  if(pop&&!sessionStorage.getItem('fbpop')){setTimeout(function(){pop.classList.add('on')},6500)}
