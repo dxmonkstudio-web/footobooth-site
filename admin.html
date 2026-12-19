@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Website admin · Footo Booth</title>
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Man;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Man;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#2a1a0e;--muted:#7d6250;--cream:#fff8ee;--line:#f0dcc6;--o1:#ffb300;--o2:#ff8a00;--o3:#ff4f7b;--grad:linear-gradient(100deg,var(--o1),var(--o2) 45%,var(--o3));--ok:#1f8a4c;--bad:#c62f3c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:600 15px/1.45 Man,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.main{border:0;background:var(--grad);color:#fff;box-shadow:0 8px 18px -10px rgba(200,80,0,.7)}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn.danger{color:var(--bad);border-color:#f3c4c8}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=tel],select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--o2);outline-offset:1px}
+label.f{display:block;margin:12px 0 6px;font-weight:800;font-size:14px}
+.hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:8px 0 0}
+/* login */
+#login{min-height:100%;display:grid;place-items:center;padding:20px}
+.lcard{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:0 24px 60px -30px rgba(120,50,10,.5)}
+.lcard img{height:44px;display:block;margin:0 auto 10px}
+.lcard h1{font:700 28px Corm;text-align:center}
+.lcard p{text-align:center;color:var(--muted);margin:4px 0 8px}
+.lcard .btn{width:100%;margin-top:16px}
+/* app */
+#app{display:flex;flex-direction:column;height:100%}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#fff;border-bottom:1px solid var(--line)}
+.top img{height:30px}
+.top .ttl{font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#saveBtn.dirty{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,138,0,.25)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{flex:1;min-height:0;overflow:auto}
+.pane{padding:16px 14px 90px;max-width:820px;margin:0 auto}
+.pane h2{font:700 26px Corm;margin:2px 0 4px}
+.pane>p.sub{color:var(--muted);margin:0 0 14px}
+#pagePane{height:100%;display:flex;flex-direction:column}
+#pageHelp{padding:8px 14px;font-size:13px;background:#fff7e3;border-bottom:1px solid #f6dfae;color:#6a4a10}
+#frame{flex:1;width:100%;border:0;background:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>.grow{flex:1;min-width:0}
+.sec{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 8px}
+.sec .nm{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec.off .nm{color:#b4a090;text-decoration:line-through}
+.tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#ffe9c2;color:#8a5200;white-space:nowrap}
+.ib{width:38px;height:38px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:16px;display:grid;place-items:center}
+.ib:disabled{opacity:.3}
+.fr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;min-width:0}
+.fr img{display:block;width:100%;height:170px;object-fit:contain;background:#faf3ea;border-radius:10px}
+.fr input{min-height:36px;padding:6px 8px;font-size:13px;margin-top:6px}
+.fr .row{margin-top:6px;gap:4px}
+.fr label{font-size:12px;display:flex;align-items:center;gap:4px;flex:1}
+.vrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
+.vrow img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#eee}
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.colors label{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:800;font-size:14px}
+.colors input{width:44px;height:36px;border:0;background:none;padding:0}
+.switch{display:flex;align-items:center;gap:10px;font-weight:800}
+.switch input{width:22px;height:22px;accent-color:var(--o2)}
+.bk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.bk.done{opacity:.6}
+.bk pre{white-space:pre-wrap;font:600 14px/1.45 Man,sans-serif;margin:8px 0;color:var(--muted);overflow-wrap:anywhere}
+.bk .when{font-size:12px;color:var(--muted)}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e6f4ec;color:var(--ok)}
+.pill.b{background:#ffe9c2;color:#8a5200}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs div{position:relative}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:14px;cursor:pointer}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pick button{min-height:70px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;padding:8px}
+.pick button.on{border-color:var(--o2);background:#fff3e0}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;max-width:calc(100% - 24px);z-index:50;transition:transform .3s}
+#toast.on{transform:translateX(-50%)}
+#toast.bad{background:var(--bad)}
+.empty{color:var(--muted);text-align:center;padding:24px 10px}
+@media (max-width:560px){.sec{flex-wrap:wrap}.sec .nm{flex-basis:100%;white-space:normal}.sec .tag{margin-right:auto}}
+@media (max-width:420px){.top .ttl{font-size:14px}.btn{padding:0 12px}#openSite{display:none}}
+</style>
+</head>
+<body>
+
+<div id="login">
+ <form class="lcard" id="lform" autocomplete="on">
+  <img src="img/logo.png" alt="Footo Booth">
+  <h1>Website admin</h1>
+  <p>Sign in with your Footo Booth owner account.</p>
+  <label class="f" for="lEmail">Email</label>
+  <input type="email" id="lEmail" autocomplete="username" required>
+  <label class="f" for="lPass">Password</label>
+  <input type="password" id="lPass" autocomplete="current-password" required>
+  <div class="err" id="lErr" role="alert"></div>
+  <button class="btn main" id="lGo" type="submit">Sign in</button>
+ </form>
+</div>
+
+<div id="app" class="hidden">
+ <div class="top">
+  <img src="img/icon.png" alt="">
+  <div class="ttl">Website admin</div>
+  <a class="btn small" id="openSite" href="./" target="_blank" rel="noopener">Open site</a>
+  <button class="btn main small" id="saveBtn" type="button" disabled>Saved</button>
+  <button class="btn small" id="outBtn" type="button">Sign out</button>
+ </div>
+ <nav class="tabs" id="tabs">
+  <button type="button" data-t="page" class="on">✏️ Page</button>
+  <button type="button" data-t="sections">☰ Sections</button>
+  <button type="button" data-t="frames">🖼️ Frames</button>
+  <button type="button" data-t="videos">▶ Videos</button>
+  <button type="button" data-t="look">🎨 Look &amp; settings</button>
+  <button type="button" data-t="bookings">📋 Bookings</button>
+  <button type="button" data-t="history">↺ Undo</button>
+ </nav>
+ <main id="main">
+  <div id="pagePane" data-p="page">
+   <div id="pageHelp">Tap any text on the page to change it. Tap a picture to replace it. Tap a button to change its link. Then press <b>Save</b>.</div>
+   <iframe id="frame" title="Website editor"></iframe>
+  </div>
+
+  <div class="pane hidden" data-p="sections">
+   <h2>Sections</h2>
+   <p class="sub">Move sections up or down, hide the ones you don't want, or add a new one.</p>
+   <div id="secList"></div>
+   <div class="card" style="margin-top:16px">
+    <h3 style="font-size:17px">Add a new section</h3>
+    <p class="hint">Choose a design.</p>
+    <div class="pick" id="newType" style="margin-top:10px">
+     <button type="button" data-ty="text">📝 Text + photo</button>
+     <button type="button" data-ty="gallery">🖼️ Photo gallery</button>
+     <button type="button" data-ty="video">▶ Video</button>
+     <button type="button" data-ty="offer">🎁 Offer banner</button>
+    </div>
+   </div>
+   <div class="card hidden" id="cForm">
+    <h3 style="font-size:17px" id="cFormT">New section</h3>
+    <label class="f" for="cKick">Small heading (optional)</label><input type="text" id="cKick" maxlength="60">
+    <label class="f" for="cTitle">Heading</label><input type="text" id="cTitle" maxlength="120">
+    <label class="f" for="cText">Text</label><textarea id="cText" maxlength="2000"></textarea>
+    <div id="cImgBox"><label class="f">Photo</label><div class="thumbs" id="cImgs"></div><div class="row" style="margin-top:8px"><label class="btn small" for="cFile">＋ Add photo</label><input type="file" id="cFile" accept="image/*" class="hidden"></div>
+     <label class="switch" id="cFlipL" style="margin-top:10px"><input type="checkbox" id="cFlip"> Photo on the right</label></div>
+    <div id="cYtBox"><label class="f" for="cYt">YouTube link</label><input type="url" id="cYt" placeholder="https://youtu.be/..."></div>
+    <label class="f" for="cBtn">Button text (optional)</label><input type="text" id="cBtn" maxlength="40" placeholder="Book now">
+    <label class="f" for="cLink">Button link</label><input type="url" id="cLink" placeholder="#book  or  https://wa.me/91...">
+    <div class="err" id="cErr"></div>
+    <div class="row" style="margin-top:12px"><button class="btn main" type="button" id="cSave">Add to page</button><button class="btn" type="button" id="cCancel">Cancel</button></div>
+   </div>
+  </div>
+
+  <div class="pane hidden" data-p="frames">
+   <h2>Frame gallery</h2>
+   <p class="sub">Frames shown in the "Frame gallery" section. "Show first" frames appear before "Show more".</p>
+   <div class="card">
+    <div class="row"><div class="grow"><label class="f" for="fCat" style="margin-top:0">Occasion for new frames</label><input type="text" id="fCat" list="catList" placeholder="Wedding"><datalist id="catList"></datalist></div></div>
+    <div class="row" style="margin-top:10px"><label class="btn main" for="fFile">＋ Add frames</label><input type="file" id="fFile" accept="image/*" multiple class="hidden"><span class="hint" id="fNote"></span></div>
+   </div>
+   <div class="fr-grid" id="frList"></div>
+  </div>
+
+  <div class="pane hidden" data-p="videos">
+   <h2>Videos</h2>
+   <p class="sub">Put the video on YouTube first, then paste its link here. Videos show in the "See how it works" section.</p>
+   <label class="switch card"><input type="checkbox" id="vGuide"> Show the built-in guide video</label>
+   <div id="vList"></div>
+   <div class="card">
+    <label class="f" for="vUrl" style="margin-top:0">YouTube link</label><input type="url" id="vUrl" placeholder="https://youtu.be/...">
+    <label class="f" for="vTitle">Title (optional)</label><input type="text" id="vTitle" maxlength="80">
+    <div class="err" id="vErr"></div>
+    <button class="btn main" type="button" id="vAdd" style="margin-top:8px">＋ Add video</button>
+   </div>
+  </div>
+
+  <div class="pane hidden" data-p="look">
+   <h2>Look &amp; settings</h2>
+   <div class="card">
+    <h3 style="font-size:17px">Colours</h3>
+    <div class="colors" style="margin-top:10px" id="colors">
+     <label><input type="color" data-c="o1" value="#ffb300">Colour 1</label>
+     <label><input type="color" data-c="o2" value="#ff8a00">Colour 2</label>
+     <label><input type="color" data-c="o3" value="#ff4f7b">Colour 3</label>
+     <label><input type="color" data-c="ink" value="#2a1a0e">Text</label>
+     <label><input type="color" data-c="cream" value="#fff8ee">Background</label>
+    </div>
+    <button class="btn small" type="button" id="colReset" style="margin-top:10px">Reset colours</button>
+   </div>
+   <div class="card">
+    <h3 style="font-size:17px">Logo</h3>
+    <div class="row" style="margin-top:10px"><img id="logoPrev" src="img/logo.png" alt="Logo" style="height:44px;max-width:180px;object-fit:contain;background:#faf3ea;border-radius:8px;padding:4px"><label class="btn small" for="logoFile">Change logo</label><input type="file" id="logoFile" accept="image/*" class="hidden"><button class="btn small" type="button" id="logoReset">Reset</button></div>
+   </div>
+   <div class="card">
+    <h3 style="font-size:17px">WhatsApp number</h3>
+    <p class="hint">Booking and enquiry forms open WhatsApp to this number.</p>
+    <input type="tel" id="waNum" inputmode="tel" maxlength="17" placeholder="918438259287" style="margin-top:8px">
+    <div class="err" id="waErr"></div>
+   </div>
+   <div class="card">
+    <label class="switch"><input type="checkbox" id="playLive"> The app is live on Google Play</label>
+    <p class="hint">Turn this on only after the app is published. The "Coming soon" line then becomes a "Get it on Google Play" button.</p>
+   </div>
+  </div>
+
+  <div class="pane hidden" data-p="bookings">
+   <h2>Bookings &amp; enquiries</h2>
+   <p class="sub">Sent from the website forms. Newest first.</p>
+   <div class="row" style="margin-bottom:12px"><button class="btn small" type="button" id="bkReload">↻ Refresh</button><label class="switch" style="font-size:14px"><input type="checkbox" id="bkDone"> Show finished</label></div>
+   <div id="bkList"></div>
+  </div>
+
+  <div class="pane hidden" data-p="history">
+   <h2>Undo changes</h2>
+   <p class="sub">Every time you save, the earlier version is kept (last 30). Pick one to bring it back, check the page, then press Save.</p>
+   <div id="hList"></div>
+  </div>
+ </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var SB='https://njvffbjizgadxknvsapb.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5qdmZmYmppemdhZHhrbnZzYXBiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3Njg1ODcsImV4cCI6MjEwOTM0NDU4N30.0jqgfRBPNWMiWLOMk4ip7TsuXe9JlInkMNoqjkxOMCk', SKEY='fb_admin_sess';
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var sess=null, D={}, savedSig='', pageWin=null, site=null, bookings=[];
+
+function toast(msg,bad){var t=$('toast');t.textContent=msg;t.className='on'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=bad?'bad':''},bad?5000:2600)}
+function plainErr(e){var m=String(e&&e.message||e||'');
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'No internet connection. Please check and try again.';
+ if(/Invalid login/i.test(m))return'Email or password is wrong.';
+ if(/Email not confirmed/i.test(m))return'Please confirm your email first.';
+ if(/relation .* does not exist|schema cache|PGRST20\d|42P01/i.test(m))return'The website server is not ready yet. Ask your developer to finish the setup.';
+ if(/row-level security|permission denied|42501|403/i.test(m))return'Only Footo Booth owners can do this.';
+ if(/too large|413|Payload/i.test(m))return'This file is too big. Please choose a smaller picture.';
+ if(/Too many requests/i.test(m))return'Too many tries. Please wait a little and try again.';
+ return'Something went wrong. Please try again.'}
+
+// ---------- server calls ----------
+function saveSess(s){sess=s;try{s?localStorage.setItem(SKEY,JSON.stringify(s)):localStorage.removeItem(SKEY)}catch(e){}}
+function authCall(grant,body){return fetch(SB+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+ .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||j.message||('HTTP '+r.status));return{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+((j.expires_in||3600)-60)*1000,email:j.user&&j.user.email}})})}
+function token(){if(!sess)return Promise.reject(new Error('signed out'));if(Date.now()<sess.expires_at)return Promise.resolve(sess.access_token);
+ return authCall('refresh_token',{refresh_token:sess.refresh_token}).then(function(s){s.email=s.email||sess.email;saveSess(s);return s.access_token},function(e){signOut();throw e})}
+function api(path,opt){opt=opt||{};return token().then(function(tk){var h={apikey:KEY,Authorization:'Bearer '+tk};if(opt.json!==undefined){h['Content-Type']='application/json'}Object.assign(h,opt.headers||{});
+ return fetch(SB+path,{method:opt.method||'GET',headers:h,body:opt.json!==undefined?JSON.stringify(opt.json):opt.body,cache:'no-store'})}).then(function(r){
+ if(r.status===204)return null;return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.error||j.msg))||('HTTP '+r.status));return j})})}
+
+// ---------- sign in ----------
+$('lform').addEventListener('submit',function(e){e.preventDefault();var em=$('lEmail').value.trim(),pw=$('lPass').value;$('lErr').textContent='';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('lErr').textContent='Please enter your email.';return}
+ if(!pw){$('lErr').textContent='Please enter your password.';return}
+ $('lGo').disabled=true;$('lGo').textContent='Signing in…';
+ authCall('password',{email:em,password:pw}).then(function(s){saveSess(s);$('lPass').value='';return start()}).catch(function(e){$('lErr').textContent=plainErr(e)}).then(function(){$('lGo').disabled=false;$('lGo').textContent='Sign in'})});
+function signOut(){saveSess(null);location.reload()}
+$('outBtn').onclick=function(){if(dirty()&&!confirmLeave())return;signOut()};
+
+function start(){
+ return api('/rest/v1/rpc/is_admin',{method:'POST',json:{}}).then(function(ok){
+  if(ok!==true){saveSess(null);$('app').classList.add('hidden');$('login').classList.remove('hidden');$('lErr').textContent='This account is not a Footo Booth owner. Only owners can change the website.';return}
+  return api('/rest/v1/site_content?id=eq.main&select=data,updated_at').then(function(rows){
+   D=(rows&&rows[0]&&rows[0].data)||{};savedSig=JSON.stringify(D);
+   $('login').classList.add('hidden');$('app').classList.remove('hidden');
+   $('frame').src='./?edit=1&t='+Date.now();markDirty();
+  })
+ }).catch(function(e){$('lErr').textContent=plainErr(e);$('app').classList.add('hidden');$('login').classList.remove('hidden')})}
+
+// ---------- the page editor (inside the frame) ----------
+window.fbAdmin={data:function(){return D},pageReady:function(w){pageWin=w;site=w.fbSite;setupEditor(w);renderAll()}};
+function changed(){markDirty()}
+function setupEditor(w){
+ var d=w.document;
+ var st=d.createElement('style');st.textContent=
+  '.reveal{opacity:1!important;transform:none!important}#pop{display:none!important}'+
+  '[data-k]{outline:1.5px dashed rgba(255,138,0,.55);outline-offset:3px;border-radius:4px;cursor:text}'+
+  '[data-k]:focus{outline:2.5px solid #ff8a00;background:rgba(255,179,0,.08)}'+
+  'img[data-ki]{outline:2px dashed rgba(255,79,123,.6);outline-offset:2px;cursor:pointer}'+
+  'body>section[data-s],body>header,body>footer{position:relative}'+
+  'body>section.cms-off{opacity:.35}body>section.cms-off::before{content:"Hidden";position:absolute;left:12px;top:8px;z-index:6;background:#2a1a0e;color:#fff;font:800 12px Man,sans-serif;padding:3px 10px;border-radius:99px}'+
+  '.fbe-tools{position:absolute;right:8px;top:6px;z-index:30;display:flex;gap:4px;opacity:1}'+
+  '.fbe-tools button{width:36px;height:36px;border-radius:10px;border:1.5px solid #f0dcc6;background:#fff;font:800 15px Man,sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12);color:#2a1a0e}'+
+  '.fbe-link{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:#fff;border:1.5px solid #ff8a00;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 14px Man,sans-serif;max-width:560px;margin:0 auto}'+
+  '.fbe-link input{width:100%;min-height:42px;border:1.5px solid #f0dcc6;border-radius:10px;padding:8px 10px;font:inherit;margin:6px 0}'+
+  '.fbe-link button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid #f0dcc6;background:#fff;font:800 13px Man,sans-serif;cursor:pointer;margin-right:6px}'+
+  '.fbe-link button.go{background:linear-gradient(100deg,#ffb300,#ff8a00 45%,#ff4f7b);color:#fff;border:0}';
+ d.head.appendChild(st);
+ var linkBox=null,linkEl=null;
+ function closeLink(){if(linkBox){linkBox.remove();linkBox=null;linkEl=null}}
+ function openLink(a){closeLink();linkEl=a;var k=a.getAttribute('data-k')||a.getAttribute('data-kl');var cur=(D.l&&D.l[k])||a.getAttribute('href')||'';
+  linkBox=d.createElement('div');linkBox.className='fbe-link';linkBox.innerHTML='<b>Where should this button go?</b><input type="url" value="'+esc(cur)+'" placeholder="#book  or  https://..."><div><button type="button" class="go">Apply</button><button type="button" class="rs">Reset</button><button type="button" class="cl">Close</button></div><div class="er" style="color:#c62f3c;font-size:13px"></div>';
+  d.body.appendChild(linkBox);var inp=linkBox.querySelector('input');
+  linkBox.querySelector('.go').onclick=function(){var v=inp.value.trim();if(v&&!site.safeUrl(v)){linkBox.querySelector('.er').textContent='Please enter a full link starting with https://, #, mailto: or tel:';return}D.l=D.l||{};if(v)D.l[k]=v;else delete D.l[k];site.apply({skipTexts:true});changed();closeLink()};
+  linkBox.querySelector('.rs').onclick=function(){if(D.l)delete D.l[k];site.apply({skipTexts:true});changed();closeLink()};
+  linkBox.querySelector('.cl').onclick=closeLink}
+ d.addEventListener('click',function(e){
+  var t=e.target;if(t.closest('.fbe-link,.fbe-tools'))return;
+  var a=t.closest('a');if(a){e.preventDefault();if(a.hasAttribute('data-k')||a.hasAttribute('data-kl'))openLink(a)}
+  if(t.closest('button,summary')&&!t.closest('.fbe-tools'))e.preventDefault();
+  var im=t.closest('img[data-ki]');if(im){e.preventDefault();pickImage(function(url){D.img=D.img||{};D.img[im.getAttribute('data-ki')]=url;site.apply({skipTexts:true});changed()},im.closest('nav,footer')?{max:800}:{max:1600})}
+ },true);
+ d.addEventListener('submit',function(e){e.preventDefault()},true);
+ d.addEventListener('input',function(e){var el=e.target.closest&&e.target.closest('[data-k]');if(!el)return;D.t=D.t||{};var k=el.getAttribute('data-k');var v=site.clean(el.innerHTML);if(v===el.dataset.o)delete D.t[k];else D.t[k]=v;changed()});
+ d.addEventListener('paste',function(e){var el=e.target.closest&&e.target.closest('[data-k]');if(!el)return;e.preventDefault();var tx=(e.clipboardData||w.clipboardData).getData('text/plain');d.execCommand('insertText',false,tx)});
+ d.addEventListener('keydown',function(e){var el=e.target.closest&&e.target.closest('[data-k]');if(el&&e.key==='Enter'&&!/^(P|LI|DIV)$/.test(el.tagName)){e.preventDefault()}});
+ w.fbEdit={decorate:function(){
+  d.querySelectorAll('[data-k]').forEach(function(el){if(el.getAttribute('contenteditable')!=='true'){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true')}});
+  d.querySelectorAll('details').forEach(function(x){x.open=true});
+  d.querySelectorAll('.fbe-tools').forEach(function(x){x.remove()});
+  var secs=[].slice.call(d.querySelectorAll('body > section[data-s]'));
+  secs.forEach(function(s,i){var k=s.getAttribute('data-s'),off=(D.hide||[]).indexOf(k)>=0,tb=d.createElement('div');tb.className='fbe-tools';tb.setAttribute('contenteditable','false');
+   tb.innerHTML=(s.classList.contains('cms-custom')?'<button type="button" data-a="edit" title="Edit">✎</button>':'')+'<button type="button" data-a="up" title="Move up"'+(i?'':' disabled')+'>↑</button><button type="button" data-a="down" title="Move down"'+(i<secs.length-1?'':' disabled')+'>↓</button><button type="button" data-a="hide" title="'+(off?'Show':'Hide')+'">'+(off?'👁':'🚫')+'</button>';
+   tb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();var a=b.getAttribute('data-a');if(a==='edit'){openCustom(k);showTab('sections')}else if(a==='hide')toggleHide(k);else move(k,a==='up'?-1:1)});
+   s.insertBefore(tb,s.firstChild)})}};
+ w.fbEdit.decorate();
+}
+
+// ---------- pictures ----------
+function pickImage(cb,opt){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(){if(i.files[0])upload(i.files[0],opt).then(cb).catch(function(e){toast(plainErr(e),true)})};i.click()}
+function shrink(file,max){return new Promise(function(res,rej){if(!/^image\//.test(file.type))return rej(new Error('Not a picture'));var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){URL.revokeObjectURL(u);var sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  c.toBlob(function(b){if(b&&b.type==='image/webp')return res({blob:b,w:w,h:h,ext:'webp'});c.toBlob(function(b2){b2?res({blob:b2,w:w,h:h,ext:'jpg'}):rej(new Error('Could not read picture'))},'image/jpeg',.86)},'image/webp',.85)};
+ im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('That picture could not be opened. Please try a JPG or PNG.'))};im.src=u})}
+function upload(file,opt){opt=opt||{};toast('Uploading picture…');return shrink(file,opt.max||1600).then(function(p){
+ if(p.blob.size>5000000)throw new Error('too large');
+ var name='u/'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)+'.'+p.ext;
+ return api('/storage/v1/object/site-media/'+name,{method:'POST',body:p.blob,headers:{'Content-Type':p.blob.type,'x-upsert':'false','cache-control':'31536000'}}).then(function(){toast('Picture added');var url=SB+'/storage/v1/object/public/site-media/'+name;return opt.meta?{url:url,w:p.w,h:p.h}:url})})}
+
+// ---------- sections ----------
+function order(){var cur=site.sections().map(function(s){return s.key});return cur}
+function move(k,dir){var o=order(),i=o.indexOf(k),j=i+dir;if(i<0||j<0||j>=o.length)return;o.splice(i,1);o.splice(j,0,k);D.order=o;site.apply({skipTexts:true});changed();renderSections()}
+function toggleHide(k){D.hide=(D.hide||[]).slice();var i=D.hide.indexOf(k);if(i>=0)D.hide.splice(i,1);else D.hide.push(k);site.apply({skipTexts:true});changed();renderSections()}
+function renderSections(){if(!site)return;var list=site.sections(),hide=D.hide||[];
+ $('secList').innerHTML=list.map(function(s,i){var off=hide.indexOf(s.key)>=0;return '<div class="sec'+(off?' off':'')+'" data-k="'+esc(s.key)+'"><span class="nm">'+esc(s.title)+'</span>'+(s.custom?'<span class="tag">New</span>':'')+(off?'<span class="tag">Hidden</span>':'')+
+  (s.custom?'<button class="ib" data-a="edit" title="Edit">✎</button><button class="ib" data-a="del" title="Delete">🗑</button>':'')+
+  '<button class="ib" data-a="up" title="Move up"'+(i?'':' disabled')+'>↑</button><button class="ib" data-a="down" title="Move down"'+(i<list.length-1?'':' disabled')+'>↓</button><button class="ib" data-a="hide" title="'+(off?'Show':'Hide')+'">'+(off?'👁':'🚫')+'</button></div>'}).join('')}
+$('secList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.closest('.sec').getAttribute('data-k'),a=b.getAttribute('data-a');
+ if(a==='up')move(k,-1);else if(a==='down')move(k,1);else if(a==='hide')toggleHide(k);else if(a==='edit')openCustom(k);
+ else if(a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='✓?';b.title='Tap again to delete';toast('Tap 🗑 again to delete this section');setTimeout(function(){b.dataset.sure='';b.textContent='🗑'},4000);return}
+  D.custom=Object.assign({},D.custom);delete D.custom[k];D.order=(D.order||[]).filter(function(x){return x!==k});D.hide=(D.hide||[]).filter(function(x){return x!==k});site.apply({skipTexts:true});changed();renderSections();toast('Section deleted')}});
+var cEdit=null,cType='text',cImgs=[];
+function openCustom(k){var c=k?(D.custom||{})[k]:null;cEdit=k||null;cType=c?c.type:cType;cImgs=c?(c.type==='gallery'?(c.imgs||[]).slice():(c.img?[c.img]:[])):[];
+ $('cKick').value=c?c.kick||'':'';$('cTitle').value=c?c.title||'':'';$('cText').value=c?c.text||'':'';$('cYt').value=c?c.yt||'':'';$('cBtn').value=c?c.btn||'':'';$('cLink').value=c?c.link||'':'';$('cFlip').checked=!!(c&&c.flip);
+ $('cErr').textContent='';$('cFormT').textContent=k?'Edit section':({text:'New text + photo section',gallery:'New photo gallery',video:'New video section',offer:'New offer banner'})[cType];$('cSave').textContent=k?'Update':'Add to page';
+ $('cImgBox').classList.toggle('hidden',cType==='video'||cType==='offer');$('cFlipL').classList.toggle('hidden',cType!=='text');$('cYtBox').classList.toggle('hidden',cType!=='video');
+ renderCImgs();$('cForm').classList.remove('hidden');$('cForm').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderCImgs(){$('cImgs').innerHTML=cImgs.map(function(u,i){return '<div><img src="'+esc(u)+'" alt=""><button type="button" data-i="'+i+'" aria-label="Remove photo">×</button></div>'}).join('')}
+$('cImgs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cImgs.splice(+b.getAttribute('data-i'),1);renderCImgs()});
+$('cFile').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;upload(f,{max:1600}).then(function(u){if(cType==='gallery')cImgs.push(u);else cImgs=[u];renderCImgs()}).catch(function(e){toast(plainErr(e),true)})});
+$('newType').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cType=b.getAttribute('data-ty');this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});openCustom(null)});
+$('cCancel').onclick=function(){$('cForm').classList.add('hidden');cEdit=null};
+$('cSave').onclick=function(){var c={type:cType,kick:$('cKick').value.trim(),title:$('cTitle').value.trim(),text:$('cText').value.trim(),btn:$('cBtn').value.trim(),link:$('cLink').value.trim()};
+ if(!c.title&&!c.text){$('cErr').textContent='Please write a heading or some text.';return}
+ if(c.btn&&!site.safeUrl(c.link)){$('cErr').textContent='Please add a link for the button (starting with https://, # , tel: or mailto:).';return}
+ if(cType==='video'){c.yt=$('cYt').value.trim();if(!site.ytId(c.yt)){$('cErr').textContent='Please paste a YouTube video link.';return}}
+ if(cType==='gallery'){c.imgs=cImgs.slice();if(!c.imgs.length){$('cErr').textContent='Please add at least one photo.';return}}
+ if(cType==='text'){c.img=cImgs[0]||'';c.flip=$('cFlip').checked}
+ D.custom=Object.assign({},D.custom);var k=cEdit||('c_'+Date.now().toString(36));D.custom[k]=c;
+ if(!cEdit){var o=order();var foot=o.length;D.order=o.concat([k]);}
+ site.apply({skipTexts:true});changed();renderSections();$('cForm').classList.add('hidden');toast(cEdit?'Section updated':'Section added at the end. Move it with ↑ ↓');cEdit=null;
+ var s=pageWin.document.querySelector('section[data-s="'+k+'"]');if(s)s.scrollIntoView()};
+
+// ---------- frames ----------
+function frames(){return Array.isArray(D.frames)?D.frames:site.original.frames.map(function(f){return Object.assign({},f)})}
+function setFrames(list){D.frames=list;site.apply({skipTexts:true});changed()}
+function renderFrames(){if(!site)return;var list=frames(),cats=[];list.forEach(function(f){if(f.cat&&cats.indexOf(f.cat)<0)cats.push(f.cat)});
+ $('catList').innerHTML=cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('');
+ $('frList').innerHTML=list.length?list.map(function(f,i){return '<div class="fr" data-i="'+i+'"><img src="'+esc(f.img)+'" alt="" loading="lazy"><input type="text" data-f="name" value="'+esc(f.name)+'" placeholder="Name" maxlength="40" aria-label="Frame name"><input type="text" data-f="cat" list="catList" value="'+esc(f.cat)+'" placeholder="Occasion" maxlength="30" aria-label="Occasion"><div class="row"><label><input type="checkbox" data-f="top"'+(f.top?' checked':'')+'> Show first</label><button class="ib" data-a="up" title="Move earlier"'+(i?'':' disabled')+'>←</button><button class="ib" data-a="del" title="Remove">🗑</button></div></div>'}).join(''):'<p class="empty">No frames. Add some above.</p>'}
+$('frList').addEventListener('change',function(e){var t=e.target,fr=t.closest('.fr');if(!fr)return;var list=frames(),i=+fr.getAttribute('data-i'),f=t.getAttribute('data-f');if(!list[i])return;list[i][f]=f==='top'?t.checked:t.value.trim();setFrames(list);if(f==='cat')renderFrames()});
+$('frList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var list=frames(),i=+b.closest('.fr').getAttribute('data-i');
+ if(b.getAttribute('data-a')==='up'&&i>0){var x=list.splice(i,1)[0];list.splice(i-1,0,x)}else if(b.getAttribute('data-a')==='del')list.splice(i,1);setFrames(list);renderFrames()});
+$('fFile').addEventListener('change',function(){var fs=[].slice.call(this.files||[]);this.value='';if(!fs.length)return;var cat=$('fCat').value.trim()||'Other',done=0;$('fNote').textContent='Uploading 0 of '+fs.length+'…';
+ var chain=Promise.resolve();fs.forEach(function(f){chain=chain.then(function(){return upload(f,{max:900,meta:true}).then(function(p){var list=frames();list.unshift({img:p.url,name:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,40),cat:cat,top:true,w:p.w,h:p.h});setFrames(list);renderFrames();$('fNote').textContent='Uploading '+(++done)+' of '+fs.length+'…'})})});
+ chain.then(function(){$('fNote').textContent=done+' frame'+(done===1?'':'s')+' added. Press Save.'},function(e){$('fNote').textContent='';toast(plainErr(e),true)})});
+
+// ---------- videos ----------
+function renderVideos(){var v=D.videos||[];$('vGuide').checked=!D.hideGuide;
+ $('vList').innerHTML=v.map(function(x,i){var id=site.ytId(x.yt);return '<div class="card vrow" data-i="'+i+'"><img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt=""><div><input type="text" data-f="title" value="'+esc(x.title)+'" placeholder="Title" maxlength="80" aria-label="Video title"><div class="row" style="margin-top:8px"><button class="ib" data-a="up" title="Move up"'+(i?'':' disabled')+'>↑</button><button class="btn small danger" data-a="del">Remove</button></div></div></div>'}).join('')}
+$('vGuide').onchange=function(){D.hideGuide=!this.checked;site.apply({skipTexts:true});changed()};
+$('vAdd').onclick=function(){var u=$('vUrl').value.trim(),id=site.ytId(u);$('vErr').textContent='';if(!id){$('vErr').textContent='Please paste a YouTube video link (youtube.com or youtu.be).';return}
+ D.videos=(D.videos||[]).concat([{yt:'https://youtu.be/'+id,title:$('vTitle').value.trim()}]);$('vUrl').value='';$('vTitle').value='';site.apply({skipTexts:true});changed();renderVideos();toast('Video added')};
+$('vList').addEventListener('change',function(e){var r=e.target.closest('[data-i]');if(!r)return;D.videos=(D.videos||[]).slice();D.videos[+r.getAttribute('data-i')].title=e.target.value.trim();site.apply({skipTexts:true});changed()});
+$('vList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.closest('[data-i]').getAttribute('data-i');D.videos=(D.videos||[]).slice();
+ if(b.getAttribute('data-a')==='del')D.videos.splice(i,1);else if(i>0){var x=D.videos.splice(i,1)[0];D.videos.splice(i-1,0,x)}site.apply({skipTexts:true});changed();renderVideos()});
+
+// ---------- look & settings ----------
+var DEFC={o1:'#ffb300',o2:'#ff8a00',o3:'#ff4f7b',ink:'#2a1a0e',cream:'#fff8ee'};
+function renderLook(){var th=D.theme||{};document.querySelectorAll('#colors input').forEach(function(i){i.value=th[i.getAttribute('data-c')]||DEFC[i.getAttribute('data-c')]});
+ $('logoPrev').src=D.logo||'img/logo.png';$('waNum').value=D.wa||'';$('playLive').checked=!!D.playLive}
+$('colors').addEventListener('input',function(e){var c=e.target.getAttribute('data-c');if(!c)return;D.theme=Object.assign({},D.theme);D.theme[c]=e.target.value;site.apply({skipTexts:true});changed()});
+$('colReset').onclick=function(){delete D.theme;site.apply({skipTexts:true});changed();renderLook()};
+$('logoFile').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;upload(f,{max:800}).then(function(u){D.logo=u;site.apply({skipTexts:true});changed();renderLook()}).catch(function(e){toast(plainErr(e),true)})});
+$('logoReset').onclick=function(){delete D.logo;site.apply({skipTexts:true});changed();renderLook()};
+$('waNum').addEventListener('input',function(){var v=this.value.replace(/[^0-9]/g,'');$('waErr').textContent='';if(!v){delete D.wa;changed();site.apply({skipTexts:true});return}
+ if(!/^(91)?[6-9][0-9]{9}$/.test(v)){$('waErr').textContent='Enter a 10-digit mobile number (91 in front is optional).';return}D.wa=v.length===10?'91'+v:v;site.apply({skipTexts:true});changed()});
+$('playLive').onchange=function(){D.playLive=this.checked;site.apply({skipTexts:true});changed()};
+
+// ---------- bookings ----------
+function loadBookings(){$('bkList').innerHTML='<p class="empty">Loading…</p>';
+ return api('/rest/v1/site_bookings?select=*&order=created_at.desc&limit=200').then(function(r){bookings=r||[];renderBookings()}).catch(function(e){$('bkList').innerHTML='<p class="empty">'+esc(plainErr(e))+'</p>'})}
+function renderBookings(){var show=$('bkDone').checked,l=bookings.filter(function(b){return show||b.status!=='done'});
+ $('bkList').innerHTML=l.length?l.map(function(b){var ph=String(b.phone).replace(/[^0-9]/g,''),wa=ph.length===10?'91'+ph:ph,d=new Date(b.created_at);
+  return '<div class="bk'+(b.status==='done'?' done':'')+'" data-id="'+b.id+'"><div class="row"><span class="pill'+(b.kind==='booking'?' b':'')+'">'+(b.kind==='booking'?'Booking':'Enquiry')+'</span><b class="grow">'+esc(b.name)+'</b><span class="when">'+d.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'numeric',minute:'2-digit'})+'</span></div>'+
+  '<pre>'+esc((b.details&&b.details.text)||'')+'</pre><div class="row"><a class="btn small" href="tel:+'+esc(wa)+'">📞 Call</a><a class="btn small" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>'+
+  (b.status==='done'?'<button class="btn small" data-a="new">Mark not done</button>':'<button class="btn small" data-a="done">✓ Done</button>')+'<button class="btn small danger" data-a="del">Delete</button></div></div>'}).join(''):'<p class="empty">No '+(show?'':'open ')+'bookings yet.</p>'}
+$('bkReload').onclick=loadBookings;$('bkDone').onchange=renderBookings;
+$('bkList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.closest('.bk').getAttribute('data-id'),a=b.getAttribute('data-a');
+ if(a==='del'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';setTimeout(function(){b.dataset.sure='';b.textContent='Delete'},4000);return}
+ var p=a==='del'?api('/rest/v1/site_bookings?id=eq.'+encodeURIComponent(id),{method:'DELETE'}):api('/rest/v1/site_bookings?id=eq.'+encodeURIComponent(id),{method:'PATCH',json:{status:a==='done'?'done':'new'}});
+ p.then(function(){bookings=a==='del'?bookings.filter(function(x){return String(x.id)!==id}):bookings.map(function(x){if(String(x.id)===id)x.status=a==='done'?'done':'new';return x});renderBookings()}).catch(function(e){toast(plainErr(e),true)})});
+
+// ---------- history ----------
+function loadHistory(){$('hList').innerHTML='<p class="empty">Loading…</p>';
+ api('/rest/v1/site_content_history?select=id,saved_at,data&order=id.desc&limit=30').then(function(r){r=r||[];
+  $('hList').innerHTML='<div class="sec"><span class="nm">Original website (no changes)</span><button class="btn small" data-h="orig">Use this</button></div>'+r.map(function(h){return '<div class="sec"><span class="nm">'+new Date(h.saved_at).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+'</span><button class="btn small" data-h="'+h.id+'">Use this</button></div>'}).join('');
+  $('hList').onclick=function(e){var b=e.target.closest('button');if(!b)return;var id=b.getAttribute('data-h');var h=id==='orig'?{data:{}}:r.filter(function(x){return String(x.id)===id})[0];if(!h)return;
+   D=JSON.parse(JSON.stringify(h.data||{}));reloadPage();toast('Version loaded. Check the page, then press Save.')}}).catch(function(e){$('hList').innerHTML='<p class="empty">'+esc(plainErr(e))+'</p>'})}
+
+// ---------- save ----------
+function dirty(){return JSON.stringify(D)!==savedSig}
+function markDirty(){var d=dirty();$('saveBtn').disabled=!d;$('saveBtn').textContent=d?'Save':'Saved';$('saveBtn').classList.toggle('dirty',d)}
+function confirmLeave(){return window.confirm('You have changes that are not saved. Leave without saving?')}
+$('saveBtn').onclick=function(){var b=this;b.disabled=true;b.textContent='Saving…';
+ var body=JSON.parse(JSON.stringify(D));
+ api('/rest/v1/site_content?on_conflict=id',{method:'POST',json:{id:'main',data:body},headers:{Prefer:'resolution=merge-duplicates,return=minimal'}})
+ .then(function(){savedSig=JSON.stringify(body);markDirty();toast('Saved. The website is updated.')})
+ .catch(function(e){markDirty();toast(plainErr(e),true)})};
+window.addEventListener('beforeunload',function(e){if(sess&&dirty()){e.preventDefault();e.returnValue=''}});
+
+// ---------- tabs ----------
+function reloadPage(){$('frame').src='./?edit=1&t='+Date.now();markDirty()}
+function renderAll(){renderSections();renderFrames();renderVideos();renderLook()}
+function showTab(t){document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
+ document.querySelectorAll('[data-p]').forEach(function(p){p.classList.toggle('hidden',p.getAttribute('data-p')!==t)});$('main').scrollTop=0;
+ if(t==='bookings')loadBookings();if(t==='history')loadHistory();if(site&&t!=='page'&&t!=='bookings'&&t!=='history')renderAll()}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)showTab(b.getAttribute('data-t'))});
+
+// ---------- start ----------
+try{sess=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
+if(sess)start();
+})();
+</script>
+</body>
+</html>

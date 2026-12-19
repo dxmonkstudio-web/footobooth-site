@@ -226,6 +226,21 @@ footer a{margin:0 8px}
 .cities{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:820px;margin:28px auto 0}
 .cities span{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-size:14px}
 @media (max-width:760px){.vid,.demo,.calc{grid-template-columns:1fr;gap:26px}.vid video{margin:0 auto}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.demo canvas{transform:none}}
+
+/* admin-panel content */
+.cms-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.cms-vids.cms-one{grid-template-columns:minmax(0,760px);justify-content:center}
+.cms-yt{min-width:0}.cms-yt p{margin:8px 2px 0;font-weight:700;font-size:15px}
+.cms-ytb,.cms-yt iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;overflow:hidden;background:#000;padding:0;cursor:pointer;box-shadow:0 14px 34px -18px rgba(120,50,10,.5)}
+.cms-ytb img{width:100%;height:100%;object-fit:cover;display:block}
+.cms-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.cms-tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.cms-tp.flip>img{order:2}.cms-tp.noimg{grid-template-columns:minmax(0,1fr)}
+.cms-tp>img{width:100%;border-radius:20px;object-fit:cover;max-height:440px;box-shadow:0 18px 40px -22px rgba(120,50,10,.5)}
+.cms-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px;margin-top:18px}
+.cms-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.cms-offer{text-align:center}.cms-offer .ctas,.cms-tp .ctas{justify-content:center}.cms-tp>div{text-align:center}
+@media (max-width:720px){.cms-tp{grid-template-columns:minmax(0,1fr)}.cms-tp.flip>img{order:0}}
 </style>
 </head>
 <body>
@@ -240,7 +255,7 @@ footer a{margin:0 8px}
  <a class="btn main" href="#enquiry" id="popGo">Send an enquiry →</a>
 </div>
 <nav class="top"><div class="wrap"><a href="#"><img src="img/logo.png" alt="Footo Booth"></a>
-<div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#frames">Frames</a><a href="#demo">Try it</a><a href="#calc">Earnings</a><a href="#book">Book</a><a href="#faq">FAQ</a><a href="#enquiry">Enquiry</a><a class="btn main" href="mailto:footobooth@gmail.com?subject=Footo%20Booth%20enquiry">Contact us</a></div></div></nav>
+<div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#frames">Frames</a><a href="#demo">Try it</a><a href="#calc">Earnings</a><a href="#book">Book</a><a href="#faq">FAQ</a><a href="guide.html">App guide</a><a href="#enquiry">Enquiry</a><a class="btn main" href="mailto:footobooth@gmail.com?subject=Footo%20Booth%20enquiry">Contact us</a></div></div></nav>
 
 <header class="hero">
  <div class="confetti" aria-hidden="true" id="conf"></div>
@@ -404,7 +419,7 @@ footer a{margin:0 8px}
   <details><summary>What happens to guests' photos?</summary><p>Photos stay on the booth device. A photo is uploaded only when a guest scans the QR to take it, and it is deleted automatically after 7 days. Read our <a href="privacy-policy.html">privacy policy</a>.</p></details>
   <details><summary>When will it be on Google Play?</summary><p>Footo Booth is in testing now and will be on Google Play soon. Email us to join early access.</p></details>
  </div>
-</div></section>
+</div><p style="text-align:center;margin-top:26px"><a class="btn ghost" href="guide.html">📘 Full app guide — every feature &amp; question</a></p></section>
 
 <section id="book" style="padding-top:20px"><div class="wrap">
  <div class="kick">Book a booth</div><h2>Want a photo booth at your event?</h2>
@@ -422,7 +437,7 @@ footer a{margin:0 8px}
   </div>
   <div class="acts"><button type="button" class="btn wa" id="bWa">Send booking request on WhatsApp</button></div>
   <div class="err" id="bErr" role="alert"></div>
-  <div class="note">This is a request, not a confirmed booking. Your details go only to the Footo Booth team through your own WhatsApp. This page does not store them.</div>
+  <div class="note">This is a request, not a confirmed booking. Your details go only to the Footo Booth team: they are saved for the team and sent through your own WhatsApp.</div>
  </form>
 </div></section>
 
@@ -447,7 +462,7 @@ footer a{margin:0 8px}
   <div class="f"><label for="eMsg">Message</label><textarea id="eMsg" maxlength="400" placeholder="Anything else we should know"></textarea></div>
   <div class="acts"><button type="button" class="btn wa" id="eWa">Send on WhatsApp</button><button type="button" class="btn main" id="eMail">Send by email</button></div>
   <div class="err" id="eErr" role="alert"></div>
-  <div class="note">Your details are sent only to the Footo Booth team through your own WhatsApp or email app. This page does not store them.</div>
+  <div class="note">Your details go only to the Footo Booth team: they are saved for the team and sent through your own WhatsApp or email app.</div>
  </form>
 </div></section>
 
@@ -459,11 +474,12 @@ footer a{margin:0 8px}
 
 <footer><img src="img/logo.png" alt="Footo Booth">
  <div>Pose · Print · Smile</div>
- <div style="margin-top:10px"><a href="mailto:footobooth@gmail.com">footobooth@gmail.com</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="delete-account.html">Delete account</a></div>
+ <div style="margin-top:10px"><a href="mailto:footobooth@gmail.com">footobooth@gmail.com</a> · <a href="guide.html">App guide</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="delete-account.html">Delete account</a></div>
  <div style="margin-top:10px">© <span id="yr"></span> Footo Booth</div>
  <div style="margin-top:14px;font-size:13px">Website &amp; app by <a id="madeby" href="https://wa.me/917401237779?text=Hi%20Surya%2C%20I%20saw%20your%20work%20on%20footobooth.in.%20I%20need%20a%20website%20%2F%20app." target="_blank" rel="noopener" style="margin:0;font-weight:800">Surya R</a></div>
 </footer>
 
+<script src="cms.js?v=1"></script>
 <script>
 (function(){
  var d=new Date();document.getElementById('yr').textContent=d.getFullYear();
@@ -480,7 +496,7 @@ footer a{margin:0 8px}
  // count-up stats
  var sv=document.querySelector('.stats');
  if(sv&&'IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll('.stat').forEach(function(st,i){st.style.animationDelay=(i*.1)+'s';st.classList.add('pop');var b=st.querySelector('b'),txt=b.textContent,m=txt.match(/^(\D*)(\d+)(.*)$/);if(m){var end=+m[2],t0=0;var iv=setInterval(function(){t0+=Math.ceil(end/24);if(t0>=end){t0=end;clearInterval(iv)}b.textContent=m[1]+t0+m[3]},28)}});so.unobserve(x.target)}})},{threshold:.4});so.observe(sv)}
- // enquiry form -> WhatsApp or email (nothing stored here)
+ // enquiry form -> saved for the admin panel, then WhatsApp or email
  (function(){var $=function(i){return document.getElementById(i)},er=$('eErr');
   function build(){var n=$('eName').value.trim(),ph=$('ePhone').value.replace(/[^0-9]/g,''),u=$('eUse').value;
    if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);
@@ -493,8 +509,8 @@ footer a{margin:0 8px}
    if($('eDate').value)L.push('Event date: '+$('eDate').value);
    if($('eMsg').value.trim())L.push('Message: '+$('eMsg').value.trim());
    return L.join('\n')}
-  $('eWa').onclick=function(){var t=build();if(t)window.open('https://wa.me/918438259287?text='+encodeURIComponent(t),'_blank','noopener')};
-  $('eMail').onclick=function(){var t=build();if(t)location.href='mailto:footobooth@gmail.com?subject='+encodeURIComponent('Footo Booth enquiry')+'&body='+encodeURIComponent(t)};
+  $('eWa').onclick=function(){var t=build();if(t)if(window.fbSaveRequest)fbSaveRequest('enquiry',$('eName').value.trim(),$('ePhone').value.replace(/[^0-9]/g,'').slice(-10),{text:t});window.open('https://wa.me/'+(window.FB_WA||'918438259287')+'?text='+encodeURIComponent(t),'_blank','noopener')};
+  $('eMail').onclick=function(){var t=build();if(t&&window.fbSaveRequest)fbSaveRequest('enquiry',$('eName').value.trim(),$('ePhone').value.replace(/[^0-9]/g,'').slice(-10),{text:t});if(t)location.href='mailto:footobooth@gmail.com?subject='+encodeURIComponent('Footo Booth enquiry')+'&body='+encodeURIComponent(t)};
  })();
 
  // frame gallery filter (a few frames first; more on request)
@@ -502,7 +518,7 @@ footer a{margin:0 8px}
   function show(){fg.querySelectorAll('figure').forEach(function(f){var ok=cat?f.getAttribute('data-c')===cat:(all||f.hasAttribute('data-top'));f.style.display=ok?'':'none'});
    fa.parentNode.style.display=cat?'none':'';fa.textContent=all?'Show fewer frames':'Show more frames'}
   ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.getAttribute('data-c');ch.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show()});
-  fa.addEventListener('click',function(){all=!all;show();if(!all)document.getElementById('frames').scrollIntoView()});show()})();
+  fa.addEventListener('click',function(){all=!all;show();if(!all)document.getElementById('frames').scrollIntoView()});window.fbFramesRefresh=function(c){cat=c||'';show()};show()})();
  // live demo: everything is drawn on this device, nothing is uploaded
  (function(){var cv=document.getElementById('dCv');if(!cv||!cv.getContext)return;var x=cv.getContext('2d'),W=600,H=1500,imgs=[],style='classic',nm=document.getElementById('dName'),sv=document.getElementById('dSave');
   var S={classic:{bg:'#ffffff',ink:'#2a1a0e',sub:'#7d6250',tf:'700 54px Corm',ff:'400 58px Vibes'},
@@ -541,7 +557,7 @@ footer a{margin:0 8px}
    $('cEvV').textContent=ev;$('cFeeV').textContent=f(fee);$('cPrV').textContent=pr;$('cCpV').textContent='₹'+cp;$('cOtV').textContent=f(ot);
    $('cInc').textContent=f(inc);$('cPap').textContent=f(pap);$('cOth').textContent=f(oth);$('cProfit').textContent=f(p);$('cProfit').classList.toggle('neg',p<0);$('cYear').textContent='About '+f(p*12)+' a year'}
   ['cEv','cFee','cPr','cCp','cOt'].forEach(function(i){$(i).addEventListener('input',up)});up()})();
- // booking request -> WhatsApp (nothing stored here)
+ // booking request -> saved for the admin panel, then WhatsApp
  (function(){var $=function(i){return document.getElementById(i)},er=$('bErr');if(!$('bWa'))return;var td=new Date();td.setMinutes(td.getMinutes()-td.getTimezoneOffset());var today=td.toISOString().slice(0,10);$('bDate').min=today;
   $('bWa').onclick=function(){var n=$('bName').value.trim(),ph=$('bPhone').value.replace(/[^0-9]/g,''),dt=$('bDate').value,c=$('bCity').value.trim(),ty=$('bType').value;
    if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);
@@ -553,12 +569,12 @@ footer a{margin:0 8px}
    if(!ty){er.textContent='Please choose your event.';$('bType').focus();return}
    er.textContent='';var p=dt.split('-'),L=['Footo Booth booking request','Name: '+n,'Mobile: '+ph,'Event date: '+p[2]+'-'+p[1]+'-'+p[0],'City: '+c,'Event: '+ty];
    if($('bGuests').value)L.push('Guests: '+$('bGuests').value);if($('bHours').value)L.push('Hours: '+$('bHours').value);if($('bPrint').value)L.push('Print: '+$('bPrint').value);
-   window.open('https://wa.me/918438259287?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')}})();
+   if(window.fbSaveRequest)fbSaveRequest('booking',n,ph,{text:L.join('\n'),date:dt,city:c,event:ty});window.open('https://wa.me/'+(window.FB_WA||'918438259287')+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')}})();
  // Google Play link: kept here ready. Set PLAY_LIVE to true on the day the app is published.
  (function(){var PLAY_LIVE=false,a=document.getElementById('playBtn');if(!a||!PLAY_LIVE)return;a.href=a.getAttribute('data-play');a.target='_blank';a.rel='noopener';a.textContent='▶ Get it on Google Play · Android 7 and above';a.style.fontWeight='800'})();
  // early-access popup (once per session)
  var pop=document.getElementById('pop');
- if(pop&&!sessionStorage.getItem('fbpop')){setTimeout(function(){pop.classList.add('on')},6500)}
+ if(pop&&!(window.fbSite&&fbSite.edit)&&!sessionStorage.getItem('fbpop')){setTimeout(function(){pop.classList.add('on')},6500)}
  document.getElementById('popGo').onclick=function(){pop.classList.remove('on');try{sessionStorage.setItem('fbpop','1')}catch(e){}};
  document.getElementById('popX').onclick=function(){pop.classList.remove('on');try{sessionStorage.setItem('fbpop','1')}catch(e){}};
 })();
