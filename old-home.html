@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footo Booth — Photo booth app for weddings, birthdays and events in India</title>
+<meta name="description" content="Footo Booth turns an Android phone or tablet into a photo booth. Print instant photo strips on thermal or colour printers at weddings, birthdays, college fests and corporate events anywhere in India. 1300+ frames.">
+<meta name="keywords" content="photo booth app India, photobooth app Android, wedding photo booth, birthday photo booth, instant photo strip print, thermal printer photo booth, photo booth rental India, selfie booth app, event photo booth, photo booth business India">
+<link rel="canonical" href="https://footobooth.in/">
+<link rel="alternate" hreflang="en-in" href="https://footobooth.in/">
+<link rel="alternate" hreflang="x-default" href="https://footobooth.in/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="geo.region" content="IN">
+<meta name="geo.placename" content="India">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Footo Booth">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Footo Booth — Your own photo booth, anywhere in India">
+<meta property="og:description" content="Shoot, decorate and print instant photo strips at weddings, birthdays, fests and shops. 1300+ frames.">
+<meta property="og:image" content="https://footobooth.in/img/og.jpg">
+<meta property="og:url" content="https://footobooth.in/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"Footo Booth","url":"https://footobooth.in/","logo":"https://footobooth.in/img/icon.png","email":"footobooth@gmail.com","areaServed":{"@type":"Country","name":"India"},"contactPoint":{"@type":"ContactPoint","telephone":"+91-8438259287","contactType":"sales","areaServed":"IN","availableLanguage":["English","Tamil"]}},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Footo Booth","operatingSystem":"Android","applicationCategory":"PhotographyApplication","url":"https://footobooth.in/","description":"Photo booth app for Android. Guests shoot, decorate and print instant photo strips on thermal or colour printers at weddings, birthdays, college fests and corporate events across India.","image":"https://footobooth.in/img/og.jpg","inLanguage":"en-IN","countriesSupported":"IN"},{"@context":"https://schema.org","@type":"WebSite","name":"Footo Booth","url":"https://footobooth.in/","inLanguage":"en-IN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to start?","acceptedAnswer":{"@type":"Answer","text":"An Android phone or tablet and a printer. A thermal receipt printer is the cheapest way to start; a Wi-Fi colour photo printer gives full-colour photos."}},{"@type":"Question","name":"Do guests need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Guests just use the booth. If they want a digital copy, they scan a QR code with their own phone camera."}},{"@type":"Question","name":"Does it work without internet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Shooting and printing work offline. Internet is only needed for sending photos to guests' phones, cloud backup and the live dashboard."}},{"@type":"Question","name":"Can I use my own frame design?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick from 1300+ templates or design your own with the built-in layout maker, with your event name and date."}},{"@type":"Question","name":"What happens to guests' photos?","acceptedAnswer":{"@type":"Answer","text":"Photos stay on the booth device. A photo is uploaded only when a guest scans the QR to take it, and it is deleted automatically after 7 days. Read our privacy policy."}},{"@type":"Question","name":"When will it be on Google Play?","acceptedAnswer":{"@type":"Answer","text":"Footo Booth is in testing now and will be on Google Play soon. Email us to join early access."}}]}]</script>
+<meta name="theme-color" content="#ff8a00">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:Man;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Man;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Vibes;src:url(fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--ink:#2a1a0e;--muted:#7d6250;--cream:#fff8ee;--card:#fff;--line:#f0dcc6;--o1:#ffb300;--o2:#ff8a00;--o3:#ff4f7b;--grad:linear-gradient(100deg,var(--o1),var(--o2) 45%,var(--o3))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Man,system-ui,sans-serif;font-weight:600;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Corm,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px);text-align:center}
+.kick{font:800 12px Man;letter-spacing:.22em;text-transform:uppercase;color:var(--o2);text-align:center;margin-bottom:10px}
+.lead{color:var(--muted);text-align:center;max-width:620px;margin:14px auto 0;font-size:17px}
+section{padding:90px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font:800 16px Man;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.main{background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(255,90,60,.7)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(240,220,198,.6)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+nav.top img{height:42px;width:auto}
+nav.top .links{display:flex;gap:24px;align-items:center;font-size:15px}
+nav.top .links a{text-decoration:none;color:var(--muted)}
+nav.top .links a.btn{color:#fff;padding:10px 18px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:70px 0 90px;background:radial-gradient(900px 500px at 85% 10%,rgba(255,79,123,.16),transparent 60%),radial-gradient(800px 500px at 0% 90%,rgba(255,179,0,.18),transparent 60%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,84px)}
+.hero h1 em{font-style:italic;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.hero p{font-size:19px;color:var(--muted);margin:20px 0 30px;max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.soon{font-size:13px;color:var(--muted);margin-top:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chips span{background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:99px;font-size:13px}
+/* printer animation */
+.printer{position:relative;width:min(340px,80vw);margin:0 auto}
+.pbody{position:relative;z-index:2;height:92px;border-radius:24px 24px 16px 16px;background:linear-gradient(#3a302a,#1c1612);box-shadow:0 24px 40px -18px rgba(0,0,0,.6)}
+.pbody:before{content:"FOOTO · THERMAL";position:absolute;left:22px;top:18px;font:800 10px Man;letter-spacing:.2em;color:#a89482}
+.pbody:after{content:"";position:absolute;right:22px;top:20px;width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.slot{position:absolute;z-index:3;left:8%;right:8%;top:76px;height:7px;border-radius:4px;background:#050505}
+.feed{position:relative;width:66%;margin:-24px auto 0;overflow:hidden;z-index:1}
+.strip{background:#fff;padding:16px 14px 18px;border-radius:0 0 6px 6px;box-shadow:0 20px 30px -12px rgba(80,40,10,.35);transform:translateY(-100%);animation:drop 7s cubic-bezier(.32,.08,.42,1) .6s forwards, jig .18s ease-in-out .6s 38 alternate}
+.strip .lg{width:60%;margin:0 auto 4px}
+.strip .ev{font:400 26px Vibes,cursive;text-align:center;margin-bottom:8px}
+.strip .ph{border:3px solid #1c1612;margin-bottom:7px;aspect-ratio:3/2;overflow:hidden}
+.strip .ph img{width:100%;height:100%;object-fit:cover}
+.strip .ft{font:400 22px Vibes,cursive;text-align:center;margin-top:4px}
+.strip .dt{font:800 9px Man;letter-spacing:.2em;text-align:center;color:#8a7766}
+@keyframes drop{to{transform:translateY(0)}}
+@keyframes jig{from{margin-left:-1px}to{margin-left:1px}}
+.replay{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:600 13px Man;cursor:pointer;text-decoration:underline}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-40px;position:relative;z-index:3}
+.stat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 16px;text-align:center;box-shadow:0 18px 40px -28px rgba(120,60,20,.4)}
+.stat b{display:block;font:700 40px Corm;font-variant-numeric:lining-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--muted)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.step{text-align:center}
+.phone{background:#1c1612;border-radius:34px;padding:9px;box-shadow:0 30px 50px -30px rgba(60,30,10,.7);max-width:230px;margin:0 auto}
+.phone img{border-radius:26px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font:800 15px Man;margin:20px 0 8px}
+.step h3{font-size:26px}
+.step p{color:var(--muted);font-size:15px;margin:6px 0 0}
+/* features */
+.feat{background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:26px}
+.card .ic{font-size:30px;width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#fff;border:1px solid var(--line);margin-bottom:16px}
+.card h3{font-size:25px;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+/* events */
+.events{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.events span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:12px 20px;font-size:16px}
+/* printers */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.pcard{border-radius:26px;padding:30px;color:#fff}
+.pcard.th{background:linear-gradient(140deg,#2c221b,#4a382b)}
+.pcard.co{background:var(--grad)}
+.pcard h3{font-size:32px}
+.pcard p{opacity:.85;margin:8px 0 16px}
+.pcard ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pcard li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;font-size:13px}
+/* gallery */
+.gal{display:flex;gap:20px;overflow-x:auto;padding:40px 22px 20px;scroll-snap-type:x mandatory;max-width:1120px;margin:0 auto}
+.gal .phone{flex:0 0 210px;scroll-snap-align:center}
+.gal figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+/* faq */
+.faq{max-width:760px;margin:40px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--o2);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+/* cta */
+.cta{background:linear-gradient(140deg,#2c221b,#1a120d);color:#fff;border-radius:34px;padding:60px 30px;text-align:center;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 90% 0%,rgba(255,79,123,.4),transparent 70%),radial-gradient(500px 260px at 0% 100%,rgba(255,179,0,.35),transparent 70%)}
+.cta *{position:relative}
+.cta p{opacity:.8;max-width:520px;margin:14px auto 26px}
+footer{padding:40px 0 50px;text-align:center;color:var(--muted);font-size:14px}
+footer img{height:46px;width:auto;margin:0 auto 12px}
+footer a{margin:0 8px}
+/* confetti */
+.confetti i{position:absolute;opacity:.45!important;width:8px;height:14px;border-radius:2px;opacity:.8;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+/* enquiry form */
+.enq{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;max-width:720px;margin:40px auto 0;box-shadow:0 24px 60px -40px rgba(120,60,20,.5)}
+.enq .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.enq label{display:block;font:800 13px Man;margin:0 0 6px;color:var(--ink)}
+.enq input,.enq select,.enq textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px Man;color:var(--ink);background:var(--cream);outline:none}
+.enq input:focus,.enq select:focus,.enq textarea:focus{border-color:var(--o2)}
+.enq textarea{min-height:84px;resize:vertical}
+.enq .f{margin-bottom:14px}
+.enq .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.enq .btn{border:0;cursor:pointer;flex:1 1 220px;justify-content:center}
+.btn.wa{background:#25d366;color:#fff;box-shadow:0 14px 30px -14px rgba(37,211,102,.9)}
+.enq .err{color:#c0392b;font-size:14px;min-height:20px;margin-top:8px}
+.enq .note{font-size:13px;color:var(--muted);margin-top:10px}
+#waf{position:fixed;left:18px;bottom:18px;z-index:39;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.9);text-decoration:none;animation:drift 5s ease-in-out infinite}
+#waf svg{width:32px;height:32px;fill:#fff}
+@media (max-width:560px){.enq{padding:20px}.enq .g2{grid-template-columns:1fr}}
+/* cursor glow */
+#glow{position:fixed;top:0;left:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;z-index:9;background:radial-gradient(circle,rgba(255,138,0,.22),rgba(255,79,123,.12) 40%,transparent 70%);transition:opacity .3s;mix-blend-mode:multiply;will-change:transform}
+/* floating hero sparkles */
+.floaty{position:absolute;pointer-events:none;opacity:.5;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+/* marquee band */
+.band{background:var(--grad);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0}
+.band .track{display:inline-flex;gap:40px;animation:marq 22s linear infinite;font:800 17px Man;letter-spacing:.02em}
+.band span{display:inline-flex;align-items:center;gap:10px}
+.band .track:hover{animation-play-state:paused}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* count-up pop */
+.stat.pop{animation:popIn .5s cubic-bezier(.2,1.4,.5,1)}
+@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+/* early-access popup */
+#pop{position:fixed;right:18px;bottom:18px;max-width:330px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -20px rgba(120,50,10,.5);padding:20px 20px 18px;z-index:40;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,1.1,.4,1)}
+#pop.on{transform:none}
+#pop h4{font:700 22px Corm;margin:0 0 4px}
+#pop p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+#pop .px{position:absolute;top:10px;right:14px;cursor:pointer;color:var(--muted);font-size:20px;background:none;border:0}
+#pop .btn{padding:11px 18px;font-size:14px}
+#pop .em{font-size:30px;position:absolute;top:-18px;left:18px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2));animation:drift 6s ease-in-out infinite}
+@media (hover:none){#glow{display:none}}
+@media (max-width:560px){#pop{right:10px;left:10px;bottom:86px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.strip,.floaty,.band .track,#pop .em{animation:none}.strip{transform:none}.confetti{display:none}.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero .ctas,.chips{justify-content:center}
+.stats{grid-template-columns:repeat(2,1fr);margin-top:0}
+ .steps{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+ nav.top .links a:not(.btn){display:none}
+}
+@media (max-width:560px){section{padding:64px 0}.grid,.steps{grid-template-columns:1fr}.phone{max-width:210px}.card{padding:22px}}
+
+/* frames gallery */
+.fchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:30px 0 22px}
+.fchips button{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 14px Man;padding:10px 16px;border-radius:99px;cursor:pointer;min-height:42px}
+.fchips button.on{background:var(--grad);border-color:transparent;color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.fgrid figure{margin:0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 18px 36px -28px rgba(120,60,20,.6);transition:transform .25s}
+.fgrid figure:hover{transform:translateY(-5px) rotate(-1deg)}
+.fgrid img{width:100%;height:auto;border-radius:8px;aspect-ratio:200/495;object-fit:cover;object-position:top;background:var(--cream)}
+.fgrid figcaption{font:800 13px Man;margin-top:8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fgrid figcaption small{display:block;font:600 12px Man;color:var(--muted)}
+.fmore{text-align:center;color:var(--muted);margin-top:22px;font-size:15px}
+/* video */
+.vid{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;max-width:860px;margin:40px auto 0}
+.vid video{width:min(300px,78vw);aspect-ratio:9/16;border-radius:30px;background:#1c1612;border:8px solid #1c1612;box-shadow:0 30px 60px -30px rgba(60,30,10,.8);display:block}
+.vid ol{margin:0;padding-left:22px;font-size:17px}.vid li{margin:10px 0}.vid li::marker{color:var(--o2);font-weight:800}
+/* live demo */
+.demo{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start;max-width:860px;margin:40px auto 0}
+.demo .pick{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 20px}
+.demo .pick button{border:1.5px solid var(--line);background:#fff;font:800 14px Man;color:var(--ink);padding:10px 16px;border-radius:14px;cursor:pointer;min-height:44px}
+.demo .pick button.on{border-color:var(--o2);box-shadow:0 0 0 3px rgba(255,138,0,.2)}
+.demo label.up{cursor:pointer}.demo input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.demo .dname{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px Man;color:var(--ink);background:#fff;outline:none;margin-bottom:16px}
+.demo .acts{display:flex;gap:10px;flex-wrap:wrap}.demo .acts .btn{border:0;cursor:pointer}
+.demo canvas{width:min(250px,70vw);height:auto;border-radius:6px;box-shadow:0 26px 50px -24px rgba(60,30,10,.7);display:block;margin:0 auto;transform:rotate(1.5deg)}
+.demo .note,.calc .note{font-size:13px;color:var(--muted);margin-top:14px}
+.demo h3,.calc h3{font:800 14px Man;letter-spacing:.04em;margin:0 0 4px}
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:860px;margin:40px auto 0}
+.calc .box{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px}
+.calc .row{margin-bottom:16px}.calc label{display:flex;justify-content:space-between;gap:10px;font:800 14px Man;margin-bottom:6px}
+.calc label b{color:var(--o2);white-space:nowrap}
+.calc input[type=range]{width:100%;accent-color:#ff8a00;height:28px}
+.calc .out{background:linear-gradient(160deg,#2a1a0e,#4a2a12);color:#fff;border-color:transparent}
+.calc .out .big{font:700 clamp(40px,7vw,60px) Corm;line-height:1;margin:6px 0 4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc .out .big.neg{background:none;color:#ff9c9c}
+.calc .out dl{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:18px 0 0;font-size:15px}.calc .out dt{color:#e6cfb8}.calc .out dd{margin:0;font-weight:800;text-align:right}
+.calc .out .note{color:#d8bda4}
+/* india */
+.cities{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:820px;margin:28px auto 0}
+.cities span{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-size:14px}
+@media (max-width:760px){.vid,.demo,.calc{grid-template-columns:1fr;gap:26px}.vid video{margin:0 auto}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.demo canvas{transform:none}}
+
+/* admin-panel content */
+.cms-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.cms-vids.cms-one{grid-template-columns:minmax(0,760px);justify-content:center}
+.cms-yt{min-width:0}.cms-yt p{margin:8px 2px 0;font-weight:700;font-size:15px}
+.cms-ytb,.cms-yt iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;overflow:hidden;background:#000;padding:0;cursor:pointer;box-shadow:0 14px 34px -18px rgba(120,50,10,.5)}
+.cms-ytb img{width:100%;height:100%;object-fit:cover;display:block}
+.cms-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.cms-tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.cms-tp.flip>img{order:2}.cms-tp.noimg{grid-template-columns:minmax(0,1fr)}
+.cms-tp>img{width:100%;border-radius:20px;object-fit:cover;max-height:440px;box-shadow:0 18px 40px -22px rgba(120,50,10,.5)}
+.cms-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px;margin-top:18px}
+.cms-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.cms-offer{text-align:center}.cms-offer .ctas,.cms-tp .ctas{justify-content:center}.cms-tp>div{text-align:center}
+@media (max-width:720px){.cms-tp{grid-template-columns:minmax(0,1fr)}.cms-tp.flip>img{order:0}}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<a id="waf" href="https://wa.me/918438259287?text=Hi%20Footo%20Booth%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.3-3.8-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 .9 4.1.8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<div id="pop" role="dialog" aria-label="Early access">
+ <span class="em">🎉</span>
+ <button class="px" id="popX" aria-label="Close">×</button>
+ <h4>Be first in line</h4>
+ <p>Join early access and get Footo Booth for your next event.</p>
+ <a class="btn main" href="#enquiry" id="popGo">Send an enquiry →</a>
+</div>
+<nav class="top"><div class="wrap"><a href="#"><img src="img/logo.png" alt="Footo Booth"></a>
+<div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#frames">Frames</a><a href="#demo">Try it</a><a href="#calc">Earnings</a><a href="#book">Book</a><a href="#faq">FAQ</a><a href="guide.html">App guide</a><a href="#enquiry">Enquiry</a><a class="btn main" href="mailto:footobooth@gmail.com?subject=Footo%20Booth%20enquiry">Contact us</a></div></div></nav>
+
+<header class="hero">
+ <div class="confetti" aria-hidden="true" id="conf"></div>
+ <div class="floaty" style="top:12%;left:6%;font-size:34px">📸</div>
+ <div class="floaty" style="top:20%;right:10%;font-size:28px;animation-delay:-3s">✨</div>
+ <div class="floaty" style="bottom:16%;left:12%;font-size:30px;animation-delay:-5s">🎈</div>
+ <div class="floaty" style="bottom:24%;right:7%;font-size:26px;animation-delay:-1.5s">🎊</div>
+ <div class="wrap">
+  <div>
+   <h1>Your own<br><em>photo booth</em><br>in a phone.</h1>
+   <p>Footo Booth turns an Android phone or tablet into a full event photo booth. Guests pose, add frames and stickers, and walk away with an instant printed photo strip.</p>
+   <div class="ctas"><a class="btn main" href="mailto:footobooth@gmail.com?subject=I%20want%20early%20access%20to%20Footo%20Booth">Get early access →</a><a class="btn ghost" href="#how">See how it works</a></div>
+   <a class="soon" id="playBtn" data-play="https://play.google.com/store/apps/details?id=com.footobooth.app" href="#enquiry" style="display:inline-block;text-decoration:none;color:inherit">📱 Coming soon on Google Play · Android 7 and above</a>
+   <div class="chips"><span>💍 Weddings</span><span>🎂 Birthdays</span><span>🎓 College fests</span><span>🏬 Shops &amp; malls</span></div>
+  </div>
+  <div>
+   <div class="printer">
+    <div class="pbody"></div><div class="slot"></div>
+    <div class="feed"><div class="strip" id="strip">
+     <img class="lg" src="img/logo.png" alt="">
+     <div class="ev">Golden Moments</div>
+     <div class="ph"><img src="img/shot1.webp" alt="Sample photo 1"></div>
+     <div class="ph"><img src="img/shot2.webp" alt="Sample photo 2"></div>
+     <div class="ph"><img src="img/shot3.webp" alt="Sample photo 3"></div>
+     <div class="ft">Footo Booth</div><div class="dt" id="today"></div>
+    </div></div>
+   </div>
+   <button class="replay" id="replay">↻ Print again</button>
+  </div>
+ </div>
+</header>
+
+<div class="wrap"><div class="stats reveal">
+ <div class="stat"><b>1300+</b><span>frame templates</span></div>
+ <div class="stat"><b>25+</b><span>paper sizes</span></div>
+ <div class="stat"><b>3</b><span>ways to connect a printer</span></div>
+ <div class="stat"><b>~1 min</b><span>from pose to print</span></div>
+</div></div>
+
+<div class="band" aria-hidden="true"><div class="track">
+ <span>📸 Weddings</span><span>🎂 Birthdays</span><span>🎓 College fests</span><span>🏢 Corporate</span><span>🪔 Festivals</span><span>🛍️ Malls</span><span>🎪 Exhibitions</span>
+ <span>📸 Weddings</span><span>🎂 Birthdays</span><span>🎓 College fests</span><span>🏢 Corporate</span><span>🪔 Festivals</span><span>🛍️ Malls</span><span>🎪 Exhibitions</span>
+</div></div>
+
+<section id="how"><div class="wrap">
+ <div class="kick">How it works</div><h2>Pose. Print. Smile.</h2>
+ <p class="lead">Four simple steps for your guests. No app or account needed on their side.</p>
+ <div class="steps">
+  <div class="step reveal"><div class="phone"><img src="img/style.webp" alt="Choose a style screen" loading="lazy"></div><div class="n">1</div><h3>Pick a style</h3><p>Photo strip or boomerang, then a layout and frame.</p></div>
+  <div class="step reveal"><div class="phone"><img src="img/camera.webp" alt="Camera screen" loading="lazy"></div><div class="n">2</div><h3>Strike a pose</h3><p>Countdown, filters and beauty mode. Up to 4 shots.</p></div>
+  <div class="step reveal"><div class="phone"><img src="img/decorate.webp" alt="Decorate screen" loading="lazy"></div><div class="n">3</div><h3>Add sparkle</h3><p>Stickers, props, or a handwritten message.</p></div>
+  <div class="step reveal"><div class="phone"><img src="img/printing.webp" alt="Printing screen" loading="lazy"></div><div class="n">4</div><h3>Print &amp; share</h3><p>Instant print, plus a QR code to take a copy home.</p></div>
+ </div>
+</div></section>
+
+<section class="feat" id="features"><div class="wrap">
+ <div class="kick">Features</div><h2>Everything a booth needs</h2>
+ <p class="lead">Built for people who run photo booths at events, and for shops that want one at the counter.</p>
+ <div class="grid">
+  <div class="card reveal"><div class="ic">🖼️</div><h3>1300+ frames</h3><p>Templates for weddings, birthdays, festivals and more, plus a layout maker to design your own.</p></div>
+  <div class="card reveal"><div class="ic">🖨️</div><h3>Any printer</h3><p>Thermal receipt printers over USB or Bluetooth, and Wi-Fi colour photo printers.</p></div>
+  <div class="card reveal"><div class="ic">📲</div><h3>Photo to phone</h3><p>Guests scan a QR code to download their photo. Shared photos delete themselves after 7 days.</p></div>
+  <div class="card reveal"><div class="ic">🎞️</div><h3>Boomerang GIFs</h3><p>Fun looping videos that guests love to post, printed as a strip too.</p></div>
+  <div class="card reveal"><div class="ic">📷</div><h3>Phone, Wi-Fi or DSLR</h3><p>Use the phone camera, another phone as a Wi-Fi camera, or a DSLR for top quality.</p></div>
+  <div class="card reveal"><div class="ic">✨</div><h3>Filters &amp; beauty</h3><p>Colour filters, soft beauty mode, props and stickers, all in real time.</p></div>
+  <div class="card reveal"><div class="ic">💰</div><h3>Get paid by UPI</h3><p>Guests pay per print by UPI straight into your own account, or use printed vouchers.</p></div>
+  <div class="card reveal"><div class="ic">📊</div><h3>Event reports</h3><p>Prints, sessions and takings for every event. See all your booths live in one place.</p></div>
+  <div class="card reveal"><div class="ic">🌐</div><h3>English &amp; Tamil</h3><p>Guests can switch the booth language with one tap.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="kick">Made for every celebration</div><h2>Where Footo Booth shines</h2>
+ <div class="events reveal"><span>💍 Weddings &amp; receptions</span><span>🎂 Birthday parties</span><span>👶 Baby showers</span><span>🎓 College fests</span><span>🏢 Corporate events</span><span>🪔 Festivals</span><span>🛍️ Malls &amp; shops</span><span>🎪 Exhibitions</span><span>🍰 Cafés &amp; restaurants</span></div>
+</div></section>
+
+<section id="printers" style="padding-top:0"><div class="wrap">
+ <div class="kick">Printing</div><h2>Receipt strips or glossy photos</h2>
+ <div class="two">
+  <div class="pcard th reveal"><h3>Thermal receipt</h3><p>Low cost per print, no ink. Classic retro photo strips in seconds.</p><ul><li>58 mm</li><li>72 mm</li><li>80 mm</li><li>USB</li><li>Bluetooth</li><li>Sticker paper</li><li>Kraft paper</li><li>Long-life paper</li></ul></div>
+  <div class="pcard co reveal"><h3>Colour photo</h3><p>Wi-Fi photo printers for full-colour keepsakes on real photo paper.</p><ul><li>4×6 in</li><li>2×6 strips</li><li>5×7 in</li><li>Square</li><li>A4 / A5</li><li>Instax</li><li>Wallet</li><li>Glossy · Matte · Lustre</li></ul></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="kick">Inside the app</div><h2>Take a look</h2></div>
+ <div class="gal">
+  <figure class="phone"><img src="img/home.webp" alt="Welcome screen" loading="lazy"><figcaption>Welcome screen</figcaption></figure>
+  <figure class="phone"><img src="img/style.webp" alt="Choose your style" loading="lazy"><figcaption>Choose a style</figcaption></figure>
+  <figure class="phone"><img src="img/camera.webp" alt="Camera" loading="lazy"><figcaption>Camera</figcaption></figure>
+  <figure class="phone"><img src="img/decorate.webp" alt="Stickers" loading="lazy"><figcaption>Stickers</figcaption></figure>
+  <figure class="phone"><img src="img/preview.webp" alt="Print preview" loading="lazy"><figcaption>Print preview</figcaption></figure>
+  <figure class="phone"><img src="img/frames.webp" alt="Frame library" loading="lazy"><figcaption>Frame library</figcaption></figure>
+  <figure class="phone"><img src="img/printer.webp" alt="Printer setup" loading="lazy"><figcaption>Printer setup</figcaption></figure>
+ </div>
+</section>
+
+
+<section id="frames" style="padding-top:20px"><div class="wrap">
+ <div class="kick">Frame gallery</div><h2>A frame for every occasion</h2>
+ <p class="lead">A small sample of the 1300+ frames inside the app. Pick an occasion to see more.</p>
+ <div class="fchips" id="fchips"><button type="button" class="on" data-c="">All</button><button type="button" data-c="Wedding">Wedding</button><button type="button" data-c="Birthday">Birthday</button><button type="button" data-c="Festival">Festival</button><button type="button" data-c="Baby Shower">Baby Shower</button><button type="button" data-c="Corporate">Corporate</button><button type="button" data-c="Anniversary">Anniversary</button><button type="button" data-c="Engagement">Engagement</button><button type="button" data-c="Kids Party">Kids Party</button><button type="button" data-c="Graduation">Graduation</button><button type="button" data-c="Party Night">Party Night</button><button type="button" data-c="Fun">Fun</button></div>
+ <div class="fgrid" id="fgrid"><figure data-c="Wedding" data-top="1"><img src="img/fr_wedding1.webp" width="200" height="495" alt="Wedding photo booth frame — Ivory Vows" loading="lazy"><figcaption>Ivory Vows<small>Wedding</small></figcaption></figure><figure data-c="Wedding"><img src="img/fr_wedding2.webp" width="200" height="471" alt="Wedding photo booth frame — Blush Bouquet" loading="lazy"><figcaption>Blush Bouquet<small>Wedding</small></figcaption></figure><figure data-c="Wedding"><img src="img/fr_wedding3.webp" width="200" height="492" alt="Wedding photo booth frame — Royal Mandap" loading="lazy"><figcaption>Royal Mandap<small>Wedding</small></figcaption></figure><figure data-c="Wedding"><img src="img/fr_wedding4.webp" width="200" height="495" alt="Wedding photo booth frame — Gilded Romance" loading="lazy"><figcaption>Gilded Romance<small>Wedding</small></figcaption></figure><figure data-c="Birthday" data-top="1"><img src="img/fr_birthday1.webp" width="200" height="492" alt="Birthday photo booth frame — Party Bunting" loading="lazy"><figcaption>Party Bunting<small>Birthday</small></figcaption></figure><figure data-c="Birthday"><img src="img/fr_birthday2.webp" width="200" height="495" alt="Birthday photo booth frame — Balloon Pop" loading="lazy"><figcaption>Balloon Pop<small>Birthday</small></figcaption></figure><figure data-c="Birthday"><img src="img/fr_birthday3.webp" width="200" height="495" alt="Birthday photo booth frame — Cake &amp; Candles" loading="lazy"><figcaption>Cake &amp; Candles<small>Birthday</small></figcaption></figure><figure data-c="Birthday"><img src="img/fr_birthday4.webp" width="200" height="491" alt="Birthday photo booth frame — Confetti Burst" loading="lazy"><figcaption>Confetti Burst<small>Birthday</small></figcaption></figure><figure data-c="Festival" data-top="1"><img src="img/fr_festival1.webp" width="200" height="495" alt="Festival photo booth frame — Diwali Diyas" loading="lazy"><figcaption>Diwali Diyas<small>Festival</small></figcaption></figure><figure data-c="Festival"><img src="img/fr_festival2.webp" width="200" height="491" alt="Festival photo booth frame — Pongal Kolam" loading="lazy"><figcaption>Pongal Kolam<small>Festival</small></figcaption></figure><figure data-c="Festival"><img src="img/fr_festival3.webp" width="200" height="492" alt="Festival photo booth frame — Marigold Toran" loading="lazy"><figcaption>Marigold Toran<small>Festival</small></figcaption></figure><figure data-c="Festival"><img src="img/fr_festival4.webp" width="200" height="518" alt="Festival photo booth frame — Rangoli Mandala" loading="lazy"><figcaption>Rangoli Mandala<small>Festival</small></figcaption></figure><figure data-c="Baby Shower" data-top="1"><img src="img/fr_babyshower1.webp" width="200" height="495" alt="Baby Shower photo booth frame — Oh Baby Blue" loading="lazy"><figcaption>Oh Baby Blue<small>Baby Shower</small></figcaption></figure><figure data-c="Baby Shower"><img src="img/fr_babyshower2.webp" width="200" height="495" alt="Baby Shower photo booth frame — Pink Bundle" loading="lazy"><figcaption>Pink Bundle<small>Baby Shower</small></figcaption></figure><figure data-c="Baby Shower"><img src="img/fr_babyshower3.webp" width="200" height="495" alt="Baby Shower photo booth frame — Little Prince" loading="lazy"><figcaption>Little Prince<small>Baby Shower</small></figcaption></figure><figure data-c="Baby Shower"><img src="img/fr_babyshower4.webp" width="200" height="495" alt="Baby Shower photo booth frame — Moon &amp; Stars" loading="lazy"><figcaption>Moon &amp; Stars<small>Baby Shower</small></figcaption></figure><figure data-c="Corporate" data-top="1"><img src="img/fr_corporate1.webp" width="200" height="471" alt="Corporate photo booth frame — Executive" loading="lazy"><figcaption>Executive<small>Corporate</small></figcaption></figure><figure data-c="Corporate"><img src="img/fr_corporate2.webp" width="200" height="491" alt="Corporate photo booth frame — Clean Slate" loading="lazy"><figcaption>Clean Slate<small>Corporate</small></figcaption></figure><figure data-c="Corporate"><img src="img/fr_corporate3.webp" width="200" height="471" alt="Corporate photo booth frame — Charcoal Edge" loading="lazy"><figcaption>Charcoal Edge<small>Corporate</small></figcaption></figure><figure data-c="Corporate"><img src="img/fr_corporate4.webp" width="200" height="495" alt="Corporate photo booth frame — Gold Standard" loading="lazy"><figcaption>Gold Standard<small>Corporate</small></figcaption></figure><figure data-c="Anniversary"><img src="img/fr_anniversary1.webp" width="200" height="471" alt="Anniversary photo booth frame — Silver Years" loading="lazy"><figcaption>Silver Years<small>Anniversary</small></figcaption></figure><figure data-c="Anniversary"><img src="img/fr_anniversary2.webp" width="200" height="495" alt="Anniversary photo booth frame — Golden Jubilee" loading="lazy"><figcaption>Golden Jubilee<small>Anniversary</small></figcaption></figure><figure data-c="Anniversary"><img src="img/fr_anniversary3.webp" width="200" height="471" alt="Anniversary photo booth frame — Ruby Love" loading="lazy"><figcaption>Ruby Love<small>Anniversary</small></figcaption></figure><figure data-c="Anniversary"><img src="img/fr_anniversary4.webp" width="200" height="495" alt="Anniversary photo booth frame — Rose Garden" loading="lazy"><figcaption>Rose Garden<small>Anniversary</small></figcaption></figure><figure data-c="Engagement"><img src="img/fr_engagement1.webp" width="200" height="538" alt="Engagement photo booth frame — Ivory Rings Classic" loading="lazy"><figcaption>Ivory Rings Classic<small>Engagement</small></figcaption></figure><figure data-c="Engagement"><img src="img/fr_engagement2.webp" width="200" height="538" alt="Engagement photo booth frame — Ivory Laurel Bloom" loading="lazy"><figcaption>Ivory Laurel Bloom<small>Engagement</small></figcaption></figure><figure data-c="Engagement"><img src="img/fr_engagement3.webp" width="200" height="495" alt="Engagement photo booth frame — Ruby Moonlight Glow" loading="lazy"><figcaption>Ruby Moonlight Glow<small>Engagement</small></figcaption></figure><figure data-c="Engagement"><img src="img/fr_engagement4.webp" width="200" height="518" alt="Engagement photo booth frame — Ivory Moonlight" loading="lazy"><figcaption>Ivory Moonlight<small>Engagement</small></figcaption></figure><figure data-c="Kids Party"><img src="img/fr_kidsparty1.webp" width="200" height="495" alt="Kids Party photo booth frame — Peach Crown Classic" loading="lazy"><figcaption>Peach Crown Classic<small>Kids Party</small></figcaption></figure><figure data-c="Kids Party"><img src="img/fr_kidsparty2.webp" width="200" height="512" alt="Kids Party photo booth frame — Baby Blue Bunting" loading="lazy"><figcaption>Baby Blue Bunting<small>Kids Party</small></figcaption></figure><figure data-c="Kids Party"><img src="img/fr_kidsparty3.webp" width="200" height="538" alt="Kids Party photo booth frame — Baby Pink Cake Glow" loading="lazy"><figcaption>Baby Pink Cake Glow<small>Kids Party</small></figcaption></figure><figure data-c="Kids Party"><img src="img/fr_kidsparty4.webp" width="200" height="515" alt="Kids Party photo booth frame — Lilac Balloons Charm" loading="lazy"><figcaption>Lilac Balloons Charm<small>Kids Party</small></figcaption></figure><figure data-c="Graduation"><img src="img/fr_graduation1.webp" width="200" height="515" alt="Graduation photo booth frame — Ruby Crown Classic" loading="lazy"><figcaption>Ruby Crown Classic<small>Graduation</small></figcaption></figure><figure data-c="Graduation"><img src="img/fr_graduation2.webp" width="200" height="518" alt="Graduation photo booth frame — Slate Crown Bloom" loading="lazy"><figcaption>Slate Crown Bloom<small>Graduation</small></figcaption></figure><figure data-c="Graduation"><img src="img/fr_graduation3.webp" width="200" height="495" alt="Graduation photo booth frame — Navy Laurel Charm" loading="lazy"><figcaption>Navy Laurel Charm<small>Graduation</small></figcaption></figure><figure data-c="Graduation"><img src="img/fr_graduation4.webp" width="200" height="518" alt="Graduation photo booth frame — Charcoal Ribbon Grace" loading="lazy"><figcaption>Charcoal Ribbon Grace<small>Graduation</small></figcaption></figure><figure data-c="Party Night"><img src="img/fr_partynight1.webp" width="200" height="515" alt="Party Night photo booth frame — Charcoal Ribbon Glow" loading="lazy"><figcaption>Charcoal Ribbon Glow<small>Party Night</small></figcaption></figure><figure data-c="Party Night"><img src="img/fr_partynight2.webp" width="200" height="538" alt="Party Night photo booth frame — Teal Ribbon Bloom" loading="lazy"><figcaption>Teal Ribbon Bloom<small>Party Night</small></figcaption></figure><figure data-c="Party Night"><img src="img/fr_partynight3.webp" width="200" height="515" alt="Party Night photo booth frame — Teal Ribbon Glow" loading="lazy"><figcaption>Teal Ribbon Glow<small>Party Night</small></figcaption></figure><figure data-c="Party Night"><img src="img/fr_partynight4.webp" width="200" height="538" alt="Party Night photo booth frame — Coral Ribbon Charm" loading="lazy"><figcaption>Coral Ribbon Charm<small>Party Night</small></figcaption></figure><figure data-c="Fun" data-top="1"><img src="img/fr_fun1.webp" width="200" height="609" alt="Fun photo booth frame — Magazine · Spotlight" loading="lazy"><figcaption>Magazine · Spotlight<small>Fun</small></figcaption></figure><figure data-c="Fun"><img src="img/fr_fun2.webp" width="200" height="609" alt="Fun photo booth frame — Magazine · Buzz Weekly" loading="lazy"><figcaption>Magazine · Buzz Weekly<small>Fun</small></figcaption></figure><figure data-c="Fun"><img src="img/fr_fun3.webp" width="200" height="609" alt="Fun photo booth frame — Magazine · The Bride" loading="lazy"><figcaption>Magazine · The Bride<small>Fun</small></figcaption></figure><figure data-c="Fun"><img src="img/fr_fun4.webp" width="200" height="609" alt="Fun photo booth frame — Magazine · Tiny Stars" loading="lazy"><figcaption>Magazine · Tiny Stars<small>Fun</small></figcaption></figure></div>
+ <p class="fmore"><button type="button" class="btn ghost" id="fall" style="cursor:pointer">Show more frames</button></p>
+ <p class="fmore" style="margin-top:12px">The app has 1300+ frames and you can design your own.</p>
+</div></section>
+
+<section id="video" style="padding-top:20px"><div class="wrap">
+ <div class="kick">Watch</div><h2>See how it works</h2>
+ <p class="lead">A short guide with voice. Tap play.</p>
+ <div class="vid reveal">
+  <video controls preload="none" playsinline poster="img/guide-poster.jpg"><source src="img/guide.mp4" type="video/mp4">Your browser cannot play this video.</video>
+  <ol><li>Open the app and sign in</li><li>Choose a strip style and a frame</li><li>Pose — the booth takes the photos</li><li>Add stickers or filters</li><li>Print the strip, or scan the QR for a digital copy</li></ol>
+ </div>
+</div></section>
+
+<section id="demo" style="padding-top:20px"><div class="wrap">
+ <div class="kick">Try it now</div><h2>See your photo in a strip</h2>
+ <p class="lead">Add a photo from your phone and see it as a photo booth strip. Your photo stays on your phone — it is not uploaded.</p>
+ <div class="demo reveal">
+  <div>
+   <h3>1. Pick a look</h3>
+   <div class="pick" id="dPick"><button type="button" class="on" data-s="classic">Classic</button><button type="button" data-s="wedding">Wedding</button><button type="button" data-s="birthday">Birthday</button><button type="button" data-s="party">Party night</button></div>
+   <h3><label for="dName">2. Event name</label></h3>
+   <input class="dname" id="dName" maxlength="24" value="Priya &amp; Arun" autocomplete="off">
+   <h3>3. Add your photos</h3>
+   <div class="acts" style="margin-top:8px"><label class="btn main up" for="dFile">Choose photos<input id="dFile" type="file" accept="image/*" multiple></label><button type="button" class="btn ghost" id="dSave" disabled style="opacity:.5">Save strip</button></div>
+   <div class="note" id="dNote">Choose 1 to 3 photos. This is a simple preview; the app has 1300+ frames, stickers and filters.</div>
+  </div>
+  <canvas id="dCv" width="600" height="1500" role="img" aria-label="Photo strip preview"></canvas>
+ </div>
+</div></section>
+
+<section id="calc" style="padding-top:20px"><div class="wrap">
+ <div class="kick">For booth owners</div><h2>How much can a booth earn?</h2>
+ <p class="lead">Move the sliders to match your plan.</p>
+ <div class="calc reveal">
+  <div class="box">
+   <div class="row"><label for="cEv">Events per month <b id="cEvV"></b></label><input type="range" id="cEv" min="1" max="30" value="8"></div>
+   <div class="row"><label for="cFee">You charge per event <b id="cFeeV"></b></label><input type="range" id="cFee" min="1000" max="25000" step="500" value="5000"></div>
+   <div class="row"><label for="cPr">Prints per event <b id="cPrV"></b></label><input type="range" id="cPr" min="20" max="600" step="10" value="150"></div>
+   <div class="row"><label for="cCp">Paper and ink per print <b id="cCpV"></b></label><input type="range" id="cCp" min="0.5" max="30" step="0.5" value="1"></div>
+   <div class="row" style="margin:0"><label for="cOt">Other cost per event (travel, helper) <b id="cOtV"></b></label><input type="range" id="cOt" min="0" max="5000" step="100" value="500"></div>
+  </div>
+  <div class="box out" aria-live="polite">
+   <h3 style="color:#e6cfb8">Estimated profit per month</h3>
+   <div class="big" id="cProfit"></div>
+   <div id="cYear" style="color:#e6cfb8"></div>
+   <dl><dt>Income</dt><dd id="cInc"></dd><dt>Paper and ink</dt><dd id="cPap"></dd><dt>Other costs</dt><dd id="cOth"></dd></dl>
+   <div class="note">Only an estimate from the numbers you chose. It leaves out the printer, the phone or tablet and the app plan. A thermal print costs about ₹1; a colour photo print costs more.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+ <div class="kick">FAQ</div><h2>Questions</h2>
+ <div class="faq">
+  <details><summary>What do I need to start?</summary><p>An Android phone or tablet and a printer. A thermal receipt printer is the cheapest way to start; a Wi-Fi colour photo printer gives full-colour photos.</p></details>
+  <details><summary>Do guests need to install anything?</summary><p>No. Guests just use the booth. If they want a digital copy, they scan a QR code with their own phone camera.</p></details>
+  <details><summary>Does it work without internet?</summary><p>Yes. Shooting and printing work offline. Internet is only needed for sending photos to guests' phones, cloud backup and the live dashboard.</p></details>
+  <details><summary>Can I use my own frame design?</summary><p>Yes. Pick from 1300+ templates or design your own with the built-in layout maker, with your event name and date.</p></details>
+  <details><summary>What happens to guests' photos?</summary><p>Photos stay on the booth device. A photo is uploaded only when a guest scans the QR to take it, and it is deleted automatically after 7 days. Read our <a href="privacy-policy.html">privacy policy</a>.</p></details>
+  <details><summary>When will it be on Google Play?</summary><p>Footo Booth is in testing now and will be on Google Play soon. Email us to join early access.</p></details>
+ </div>
+</div><p style="text-align:center;margin-top:26px"><a class="btn ghost" href="guide.html">📘 Full app guide — every feature &amp; question</a></p></section>
+
+<section id="book" style="padding-top:20px"><div class="wrap">
+ <div class="kick">Book a booth</div><h2>Want a photo booth at your event?</h2>
+ <p class="lead">Send your date and city. We will reply on WhatsApp about availability and price.</p>
+ <form class="enq reveal" id="bk" novalidate>
+  <div class="g2">
+   <div class="f"><label for="bName">Your name *</label><input id="bName" autocomplete="name" maxlength="60" placeholder="Your name"></div>
+   <div class="f"><label for="bPhone">Mobile number *</label><input id="bPhone" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="10-digit mobile number"></div>
+   <div class="f"><label for="bDate">Event date *</label><input id="bDate" type="date"></div>
+   <div class="f"><label for="bCity">City or town *</label><input id="bCity" maxlength="40" placeholder="e.g. Chennai, Pune, Jaipur"></div>
+   <div class="f"><label for="bType">Event *</label><select id="bType"><option value="">Choose one</option><option>Wedding / reception</option><option>Engagement</option><option>Birthday party</option><option>Baby shower</option><option>College fest</option><option>Corporate event</option><option>Shop / mall promotion</option><option>Other</option></select></div>
+   <div class="f"><label for="bGuests">Guests</label><select id="bGuests"><option value="">Choose one</option><option>Up to 100</option><option>100 to 300</option><option>300 to 600</option><option>More than 600</option></select></div>
+   <div class="f"><label for="bHours">Hours needed</label><select id="bHours"><option value="">Choose one</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>Full day</option></select></div>
+   <div class="f"><label for="bPrint">Print type</label><select id="bPrint"><option value="">Choose one</option><option>Black and white strips (thermal)</option><option>Colour photos</option><option>Not sure</option></select></div>
+  </div>
+  <div class="acts"><button type="button" class="btn wa" id="bWa">Send booking request on WhatsApp</button></div>
+  <div class="err" id="bErr" role="alert"></div>
+  <div class="note">This is a request, not a confirmed booking. Your details go only to the Footo Booth team: they are saved for the team and sent through your own WhatsApp.</div>
+ </form>
+</div></section>
+
+<section id="india" style="padding-top:20px"><div class="wrap">
+ <div class="kick">All over India</div><h2>Use it anywhere in India</h2>
+ <p class="lead">Footo Booth is an app, so it works wherever your event is — a city wedding hall, a college campus or a village function. Shooting and printing work even without internet.</p>
+ <div class="cities reveal"><span>Chennai</span><span>Bengaluru</span><span>Hyderabad</span><span>Mumbai</span><span>Delhi NCR</span><span>Pune</span><span>Kolkata</span><span>Ahmedabad</span><span>Jaipur</span><span>Kochi</span><span>Coimbatore</span><span>Madurai</span><span>Lucknow</span><span>Chandigarh</span><span>Indore</span><span>Bhubaneswar</span><span>Guwahati</span><span>Goa</span><span>and every town in between</span></div>
+</div></section>
+
+<section id="enquiry" style="padding-top:20px"><div class="wrap">
+ <div class="kick">Enquiry</div><h2>Tell us about your event</h2>
+ <p class="lead">Fill this in and send it. We will get back to you on WhatsApp or email.</p>
+ <form class="enq reveal" id="enq" novalidate>
+  <div class="g2">
+   <div class="f"><label for="eName">Your name *</label><input id="eName" autocomplete="name" maxlength="60" placeholder="Your name"></div>
+   <div class="f"><label for="ePhone">Mobile number *</label><input id="ePhone" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="10-digit mobile number"></div>
+   <div class="f"><label for="eUse">What will you use it for? *</label><select id="eUse"><option value="">Choose one</option><option>Wedding / reception</option><option>Birthday party</option><option>College fest</option><option>Corporate event</option><option>Shop / mall booth</option><option>Booth rental business</option><option>Other</option></select></div>
+   <div class="f"><label for="eCity">City</label><input id="eCity" maxlength="40" placeholder="e.g. Chennai"></div>
+   <div class="f"><label for="ePrn">Do you have a printer?</label><select id="ePrn"><option value="">Choose one</option><option>Thermal receipt printer</option><option>Colour photo printer</option><option>Both</option><option>Not yet</option></select></div>
+   <div class="f"><label for="eDate">Event date (if any)</label><input id="eDate" type="date"></div>
+  </div>
+  <div class="f"><label for="eMsg">Message</label><textarea id="eMsg" maxlength="400" placeholder="Anything else we should know"></textarea></div>
+  <div class="acts"><button type="button" class="btn wa" id="eWa">Send on WhatsApp</button><button type="button" class="btn main" id="eMail">Send by email</button></div>
+  <div class="err" id="eErr" role="alert"></div>
+  <div class="note">Your details go only to the Footo Booth team: they are saved for the team and sent through your own WhatsApp or email app.</div>
+ </form>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap"><div class="cta reveal">
+ <h2 style="color:#fff">Ready to start your booth?</h2>
+ <p>Join early access and be the first to try Footo Booth at your next event.</p>
+ <a class="btn main" href="mailto:footobooth@gmail.com?subject=I%20want%20early%20access%20to%20Footo%20Booth">Email footobooth@gmail.com</a>
+</div></div></section>
+
+<footer><img src="img/logo.png" alt="Footo Booth">
+ <div>Pose · Print · Smile</div>
+ <div style="margin-top:10px"><a href="mailto:footobooth@gmail.com">footobooth@gmail.com</a> · <a href="guide.html">App guide</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="delete-account.html">Delete account</a></div>
+ <div style="margin-top:10px">© <span id="yr"></span> Footo Booth</div>
+ <div style="margin-top:14px;font-size:13px">Website &amp; app by <a id="madeby" href="https://wa.me/917401237779?text=Hi%20Surya%2C%20I%20saw%20your%20work%20on%20footobooth.in.%20I%20need%20a%20website%20%2F%20app." target="_blank" rel="noopener" style="margin:0;font-weight:800">Surya R</a></div>
+</footer>
+
+<script src="cms.js?v=1"></script>
+<script>
+(function(){
+ var d=new Date();document.getElementById('yr').textContent=d.getFullYear();
+ document.getElementById('today').textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+ var s=document.getElementById('strip');
+ document.getElementById('replay').onclick=function(){s.style.animation='none';s.offsetWidth;s.style.animation=''};
+ var c=document.getElementById('conf'),cols=['#ffb300','#ff8a00','#ff4f7b','#6ec6ff','#ffd54f'];
+ for(var i=0;i<26;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%5];e.style.animationDuration=(7+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*12)+'s';c.appendChild(e)}
+ c.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none';
+ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+ // cursor glow (desktop)
+ var g=document.getElementById('glow');
+ if(g&&matchMedia('(hover:hover)').matches){var gx=innerWidth/2,gy=innerHeight/2,cx=gx,cy=gy;addEventListener('pointermove',function(e){gx=e.clientX;gy=e.clientY});(function loop(){cx+=(gx-cx)*.14;cy+=(gy-cy)*.14;g.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})()}else if(g){g.style.display='none'}
+ // count-up stats
+ var sv=document.querySelector('.stats');
+ if(sv&&'IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll('.stat').forEach(function(st,i){st.style.animationDelay=(i*.1)+'s';st.classList.add('pop');var b=st.querySelector('b'),txt=b.textContent,m=txt.match(/^(\D*)(\d+)(.*)$/);if(m){var end=+m[2],t0=0;var iv=setInterval(function(){t0+=Math.ceil(end/24);if(t0>=end){t0=end;clearInterval(iv)}b.textContent=m[1]+t0+m[3]},28)}});so.unobserve(x.target)}})},{threshold:.4});so.observe(sv)}
+ // enquiry form -> saved for the admin panel, then WhatsApp or email
+ (function(){var $=function(i){return document.getElementById(i)},er=$('eErr');
+  function build(){var n=$('eName').value.trim(),ph=$('ePhone').value.replace(/[^0-9]/g,''),u=$('eUse').value;
+   if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);
+   if(n.length<2){er.textContent='Please enter your name.';$('eName').focus();return null}
+   if(!/^[6-9][0-9]{9}$/.test(ph)){er.textContent='Please enter a valid 10-digit mobile number.';$('ePhone').focus();return null}
+   if(!u){er.textContent='Please choose what you will use it for.';$('eUse').focus();return null}
+   er.textContent='';var L=['Footo Booth enquiry','Name: '+n,'Mobile: '+ph,'Use: '+u];
+   if($('eCity').value.trim())L.push('City: '+$('eCity').value.trim());
+   if($('ePrn').value)L.push('Printer: '+$('ePrn').value);
+   if($('eDate').value)L.push('Event date: '+$('eDate').value);
+   if($('eMsg').value.trim())L.push('Message: '+$('eMsg').value.trim());
+   return L.join('\n')}
+  $('eWa').onclick=function(){var t=build();if(t)if(window.fbSaveRequest)fbSaveRequest('enquiry',$('eName').value.trim(),$('ePhone').value.replace(/[^0-9]/g,'').slice(-10),{text:t});window.open('https://wa.me/'+(window.FB_WA||'918438259287')+'?text='+encodeURIComponent(t),'_blank','noopener')};
+  $('eMail').onclick=function(){var t=build();if(t&&window.fbSaveRequest)fbSaveRequest('enquiry',$('eName').value.trim(),$('ePhone').value.replace(/[^0-9]/g,'').slice(-10),{text:t});if(t)location.href='mailto:footobooth@gmail.com?subject='+encodeURIComponent('Footo Booth enquiry')+'&body='+encodeURIComponent(t)};
+ })();
+
+ // frame gallery filter (a few frames first; more on request)
+ (function(){var ch=document.getElementById('fchips'),fg=document.getElementById('fgrid'),fa=document.getElementById('fall');if(!ch)return;var cat='',all=false;
+  function show(){fg.querySelectorAll('figure').forEach(function(f){var ok=cat?f.getAttribute('data-c')===cat:(all||f.hasAttribute('data-top'));f.style.display=ok?'':'none'});
+   fa.parentNode.style.display=cat?'none':'';fa.textContent=all?'Show fewer frames':'Show more frames'}
+  ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.getAttribute('data-c');ch.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show()});
+  fa.addEventListener('click',function(){all=!all;show();if(!all)document.getElementById('frames').scrollIntoView()});window.fbFramesRefresh=function(c){cat=c||'';show()};show()})();
+ // live demo: everything is drawn on this device, nothing is uploaded
+ (function(){var cv=document.getElementById('dCv');if(!cv||!cv.getContext)return;var x=cv.getContext('2d'),W=600,H=1500,imgs=[],style='classic',nm=document.getElementById('dName'),sv=document.getElementById('dSave');
+  var S={classic:{bg:'#ffffff',ink:'#2a1a0e',sub:'#7d6250',tf:'700 54px Corm',ff:'400 58px Vibes'},
+         wedding:{bg:'#fffaf0',ink:'#8a6418',sub:'#a8894a',tf:'400 66px Vibes',ff:'400 58px Vibes'},
+         birthday:{bg:'#fff3f7',ink:'#e0356b',sub:'#b0567a',tf:'800 44px Man',ff:'400 58px Vibes'},
+         party:{bg:'#14101c',ink:'#ffd54f',sub:'#c9bfe0',tf:'800 46px Man',ff:'400 58px Vibes'}};
+  function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+  function cover(im,a,b,w,h){var iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(w/iw,h/ih),sw=w/sc,sh=h/sc;x.drawImage(im,(iw-sw)/2,(ih-sh)/3,sw,sh,a,b,w,h)}
+  function dots(cols,n){for(var i=0;i<n;i++){var px=(i*97+31)%W,py=(i*211+57)%H;if(px>60&&px<W-60&&py>150&&py<H-190)continue;x.fillStyle=cols[i%cols.length];x.globalAlpha=.85;x.beginPath();if(i%3){x.arc(px,py,5+(i%4)*2,0,6.3)}else{x.rect(px,py,12,6)}x.fill()}x.globalAlpha=1}
+  function draw(){var t=S[style];x.clearRect(0,0,W,H);x.fillStyle=t.bg;x.fillRect(0,0,W,H);
+   if(style==='wedding'){x.strokeStyle='#c9a24a';x.lineWidth=3;x.strokeRect(18,18,W-36,H-36);x.lineWidth=1;x.strokeRect(28,28,W-56,H-56)}
+   if(style==='birthday')dots(['#ffb300','#ff4f7b','#6ec6ff','#7ed957'],70);
+   if(style==='party')dots(['#ffd54f','#ff4f7b','#8a7dff'],50);
+   if(style==='classic'){x.fillStyle='#ff8a00';x.fillRect(0,0,W,10);x.fillRect(0,H-10,W,10)}
+   x.textAlign='center';x.fillStyle=t.ink;x.font=t.tf;var name=(nm.value||'Our Event').trim().slice(0,24);if(style==='birthday'||style==='party')name=name.toUpperCase();
+   var mw=W-90;while(x.measureText(name).width>mw){var m=x.font.match(/(\d+)px/);var z=+m[1]-2;if(z<24)break;x.font=x.font.replace(/\d+px/,z+'px')}
+   x.fillText(name,W/2,112);
+   var sx=56,sw=W-112,sh=366,gy=150;
+   for(var i=0;i<3;i++){var sy=gy+i*(sh+22);x.save();rr(sx,sy,sw,sh,style==='classic'?4:18);x.clip();var im=imgs.length?imgs[i%imgs.length]:null;
+     if(im)cover(im,sx,sy,sw,sh);else{var g=x.createLinearGradient(sx,sy,sx+sw,sy+sh);var pc=[['#ffe29a','#ffb36b'],['#ffc0cf','#ff8fa8'],['#bfe0ff','#8fb8ff']][i];g.addColorStop(0,pc[0]);g.addColorStop(1,pc[1]);x.fillStyle=g;x.fillRect(sx,sy,sw,sh);x.fillStyle='rgba(255,255,255,.9)';x.font='800 30px Man';x.fillText('Your photo here',W/2,sy+sh/2+10)}
+     x.restore();if(style==='wedding'){x.strokeStyle='#c9a24a';x.lineWidth=3;rr(sx,sy,sw,sh,18);x.stroke()}}
+   x.textAlign='center';x.fillStyle=t.ink;x.font=t.ff;x.fillText('Footo Booth',W/2,H-104);
+   x.fillStyle=t.sub;x.font='800 20px Man';var d=new Date();x.fillText(d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase(),W/2,H-62)}
+  function go(){if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('700 54px Corm'),document.fonts.load('400 58px Vibes'),document.fonts.load('800 30px Man')]).then(draw,draw)}else draw()}
+  document.getElementById('dPick').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;style=b.getAttribute('data-s');this.querySelectorAll('button').forEach(function(q){q.classList.toggle('on',q===b)});go()});
+  nm.addEventListener('input',go);
+  document.getElementById('dFile').addEventListener('change',function(){var fs=[].slice.call(this.files||[],0,3).filter(function(f){return /^image\//.test(f.type)}),note=document.getElementById('dNote');if(!fs.length)return;var got=[],left=fs.length;
+   fs.forEach(function(f,i){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){got[i]=im;URL.revokeObjectURL(u);fin()};im.onerror=function(){URL.revokeObjectURL(u);fin()};im.src=u});
+   function fin(){if(--left)return;got=got.filter(Boolean);if(!got.length){note.textContent='That photo could not be opened. Please try another photo (JPG or PNG).';return}
+    imgs=got;sv.disabled=false;sv.style.opacity='';note.textContent='Looks good! Your photos stay on this device. Try another look or save the strip.';go()}});
+  sv.addEventListener('click',function(){if(!imgs.length)return;cv.toBlob(function(b){if(!b)return;var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='footo-booth-strip.jpg';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)},'image/jpeg',.92)});
+  go()})();
+ // earnings calculator
+ (function(){var $=function(i){return document.getElementById(i)};if(!$('cEv'))return;var f=function(n){return (n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN')};
+  function up(){var ev=+$('cEv').value,fee=+$('cFee').value,pr=+$('cPr').value,cp=+$('cCp').value,ot=+$('cOt').value,inc=ev*fee,pap=ev*pr*cp,oth=ev*ot,p=inc-pap-oth;
+   $('cEvV').textContent=ev;$('cFeeV').textContent=f(fee);$('cPrV').textContent=pr;$('cCpV').textContent='₹'+cp;$('cOtV').textContent=f(ot);
+   $('cInc').textContent=f(inc);$('cPap').textContent=f(pap);$('cOth').textContent=f(oth);$('cProfit').textContent=f(p);$('cProfit').classList.toggle('neg',p<0);$('cYear').textContent='About '+f(p*12)+' a year'}
+  ['cEv','cFee','cPr','cCp','cOt'].forEach(function(i){$(i).addEventListener('input',up)});up()})();
+ // booking request -> saved for the admin panel, then WhatsApp
+ (function(){var $=function(i){return document.getElementById(i)},er=$('bErr');if(!$('bWa'))return;var td=new Date();td.setMinutes(td.getMinutes()-td.getTimezoneOffset());var today=td.toISOString().slice(0,10);$('bDate').min=today;
+  $('bWa').onclick=function(){var n=$('bName').value.trim(),ph=$('bPhone').value.replace(/[^0-9]/g,''),dt=$('bDate').value,c=$('bCity').value.trim(),ty=$('bType').value;
+   if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);
+   if(n.length<2){er.textContent='Please enter your name.';$('bName').focus();return}
+   if(!/^[6-9][0-9]{9}$/.test(ph)){er.textContent='Please enter a valid 10-digit mobile number.';$('bPhone').focus();return}
+   if(!dt){er.textContent='Please choose your event date.';$('bDate').focus();return}
+   if(dt<today){er.textContent='That date has already passed. Please choose a coming date.';$('bDate').focus();return}
+   if(c.length<2){er.textContent='Please enter your city or town.';$('bCity').focus();return}
+   if(!ty){er.textContent='Please choose your event.';$('bType').focus();return}
+   er.textContent='';var p=dt.split('-'),L=['Footo Booth booking request','Name: '+n,'Mobile: '+ph,'Event date: '+p[2]+'-'+p[1]+'-'+p[0],'City: '+c,'Event: '+ty];
+   if($('bGuests').value)L.push('Guests: '+$('bGuests').value);if($('bHours').value)L.push('Hours: '+$('bHours').value);if($('bPrint').value)L.push('Print: '+$('bPrint').value);
+   if(window.fbSaveRequest)fbSaveRequest('booking',n,ph,{text:L.join('\n'),date:dt,city:c,event:ty});window.open('https://wa.me/'+(window.FB_WA||'918438259287')+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')}})();
+ // Google Play link: kept here ready. Set PLAY_LIVE to true on the day the app is published.
+ (function(){var PLAY_LIVE=false,a=document.getElementById('playBtn');if(!a||!PLAY_LIVE)return;a.href=a.getAttribute('data-play');a.target='_blank';a.rel='noopener';a.textContent='▶ Get it on Google Play · Android 7 and above';a.style.fontWeight='800'})();
+ // early-access popup (once per session)
+ var pop=document.getElementById('pop');
+ if(pop&&!(window.fbSite&&fbSite.edit)&&!sessionStorage.getItem('fbpop')){setTimeout(function(){pop.classList.add('on')},6500)}
+ document.getElementById('popGo').onclick=function(){pop.classList.remove('on');try{sessionStorage.setItem('fbpop','1')}catch(e){}};
+ document.getElementById('popX').onclick=function(){pop.classList.remove('on');try{sessionStorage.setItem('fbpop','1')}catch(e){}};
+})();
+</script>
+<script data-goatcounter="https://footobooth.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
